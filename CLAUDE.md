@@ -1,4 +1,4 @@
-# Bseven tap card – rules for anyone changing code
+# b.seven tap card – rules for anyone changing code
 
 1. `content.js` belongs to Blake. It is written only by `admin.html`. **Never edit, replace or regenerate it in a code change.**
 2. New features add their default settings to `config.js` only. `load.js` merges `content.js` over `config.js`, so Blake's values always win and new defaults still appear.

@@ -1,4 +1,4 @@
-# Bseven tap card
+# b.seven tap card
 
 Live: https://blokenamedblake.github.io/card/ · Edit: https://blokenamedblake.github.io/card/admin.html
 
