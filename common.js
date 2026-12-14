@@ -33,7 +33,8 @@
       `N:${C.lastName || ""};${C.firstName || ""};;;`, `FN:${fullName()}`];
     if (C.company) L.push(`ORG:${C.company}`);
     if (C.title) L.push(`TITLE:${C.title}`);
-    if (C.phone) L.push(`TEL;TYPE=CELL:${C.phone}`);
+    const phone = C.phone || await window.b7Phone?.unlock(C.phoneLocked);   // locked number: only NFC taps have the key
+    if (phone) L.push(`TEL;TYPE=CELL:${phone}`);
     (C.emails || []).forEach((e, i) => L.push(`EMAIL;TYPE=INTERNET${i ? "" : ",PREF"}:${e.address}`));
     (C.links || []).forEach(l => L.push(`URL:${l.url}`));
     L.push(`URL:${location.href.split("#")[0].replace(/[^/]*$/, "")}`);
