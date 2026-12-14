@@ -129,7 +129,7 @@
 
   /* ---- Hologram renderer: video -> glowing dots ---- */
   const cv = $("#holo"), ctx = cv.getContext("2d");
-  const SW = 96, SH = 170;                           // sample grid
+  const SW = 110, SH = 150;                          // sample grid (torso-up framing)
   const off = document.createElement("canvas"); off.width = SW; off.height = SH;
   const oc = off.getContext("2d", { willReadFrequently: true });
   const thr = C.hologram?.keyThreshold ?? 55;
@@ -157,7 +157,7 @@
     ctx.globalCompositeOperation = "lighter";
     for (let y = 0; y < SH; y++) {
       const shift = (glitchRow >= 0 && Math.abs(y - glitchRow) < 4) ? (Math.random() - .5) * cell * 6 : 0;
-      const fadeFeet = y > SH * .92 ? (SH - y) / (SH * .08) : 1;
+      const fadeFeet = y > SH * .75 ? (SH - y) / (SH * .25) : 1;   // torso-up: fade out at the waist
       for (let x = 0; x < SW; x++) {
         const i = (y * SW + x) * 4, pr = px[i], pg = px[i + 1], pb = px[i + 2];
         const d = Math.abs(pr - br) + Math.abs(pg - bg) + Math.abs(pb - bb);
