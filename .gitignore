@@ -1,0 +1,21 @@
+# ---- Never publish these (keep them on Blake's PC only) ----
+.env
+.env.*
+*.local.*
+local/
+secrets/
+private/
+*.pem
+*.key
+*.p12
+*.pfx
+*token*.txt
+*credentials*.json
+# Raw recordings before cleaning (may hold GPS, faces, other people)
+raw/
+*.raw.*
+# OS / editor junk
+Thumbs.db
+desktop.ini
+.DS_Store
+__pycache__/
