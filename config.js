@@ -68,7 +68,8 @@ window.CARD = {
 
   // ---- Easter eggs ----
   eggs: {
-    flybys: true,                     // projects fly across the page now and then; tap to catch
+    flybys: false,                    // projects fly across the page now and then; tap to catch
+    showScore: false,                 // show the ★ score badge (top left)
     flyEvery: [12, 25],               // seconds between fly-bys (random in this range)
     secrets: true,                    // "Secrets" switch (starts OFF; camera only turns on when the visitor switches it on)
     secretsPlace: "things",           // where the switch sits: "things" (beside the Things I do heading), "list" (inside the list), "corner" (bottom left)

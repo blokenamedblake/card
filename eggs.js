@@ -38,8 +38,9 @@
   /* ---- Score ---- */
   let score = +(localStorage.getItem("bsevenScore") || 0);
   const badge = document.createElement("div"); badge.className = "egg-score";
-  function addScore(n) { score += n; localStorage.setItem("bsevenScore", score); badge.textContent = `★ ${score}`; badge.style.display = "block"; }
-  if (score) { badge.textContent = `★ ${score}`; badge.style.display = "block"; }
+  const showBadge = () => { if (E.showScore) { badge.textContent = `★ ${score}`; badge.style.display = "block"; } };
+  function addScore(n) { score += n; localStorage.setItem("bsevenScore", score); showBadge(); }
+  if (score) showBadge();
 
   /* ---- Confetti ---- */
   function confetti(x, y, n = 40) {
