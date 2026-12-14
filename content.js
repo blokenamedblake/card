@@ -15,7 +15,13 @@ window.CARD_CONTENT = {
       "address": "blokenamedblake@gmail.com"
     }
   ],
-  "links": [],
+  "links": [
+    {
+      "label": "Github",
+      "url": "https://blokenamedblake.github.io",
+      "icon": "🌐"
+    }
+  ],
   "thingsIDo": [
     {
       "icon": "🌌",
