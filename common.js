@@ -16,16 +16,12 @@
       if (v) el.textContent = v; else if (el.hasAttribute("data-hide-empty")) el.remove();
     });
     document.title = `${fullName()} · ${C.company}`;
-    // Card link (e.g. in PLAYER 1): tap = share sheet, or copy if sharing isn't available
-    const url = C.cardUrl || new URL("./", location.href).href;
+    // Website link (e.g. in PLAYER 1): plain link to your main site
+    const url = C.siteUrl || "https://blokenamedblake.github.io/";
     $$("[data-share]").forEach(el => {
-      if (C.showCardLink === false) return el.remove();
+      if (C.showCardLink === false || !url) return el.remove();
+      el.href = url; el.target = "_blank"; el.rel = "noopener";
       el.textContent = url.replace(/^https?:\/\//, "").replace(/\/$/, "");
-      el.onclick = async e => {
-        e.preventDefault();
-        try { if (navigator.share) return await navigator.share({ title: fullName(), url }); } catch (x) { if (x.name === "AbortError") return; }
-        try { await navigator.clipboard.writeText(url); const o = el.textContent; el.textContent = "✓ LINK COPIED"; setTimeout(() => el.textContent = o, 1600); } catch {}
-      };
     });
     const H = C.headings || {};
     $$("[data-h]").forEach(el => { const v = H[el.dataset.h]; if (v) el.textContent = (el.dataset.pre || "") + (el.dataset.pre ? v.toUpperCase() : v); });
