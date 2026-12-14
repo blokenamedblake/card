@@ -3,7 +3,7 @@
 **Purpose:** one look for everything Blake (Bazza Seven) makes: sites, apps, tools, videos, docs.
 **Audience:** Blake, and any person or AI that builds for b.seven.
 **Live version:** `brand/index.html` (swatches read the real token file).
-**Homepage mockup:** `home/index.html`.
+**Homepage:** https://blokenamedblake.github.io/ (repo `blokenamedblake.github.io`).
 
 NOTE: The one source of truth is `brand/b7-tokens.css`. This document explains it. If they disagree, the CSS file wins.
 
@@ -204,4 +204,4 @@ CAUTION: Change paint pots, not jobs, unless you want one job to use a different
 | `brand/b7-mark.svg` | The mark (seven-ray sun). |
 | `brand/b7_tokens.py` | Exports tokens to JSON, Android XML, Python dict. |
 | `brand/index.html` | Live, clickable style guide. |
-| `home/index.html` | Homepage mockup: sunrise, seven Bazzas, tap reactions, 4 times of day. |
+| `blokenamedblake.github.io` repo | The homepage: sunrise, seven Bazzas, tap reactions, 4 times of day. `home/` here redirects to it. |
