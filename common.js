@@ -126,6 +126,7 @@
       if (!S.hasGreeting) { onEnd && onEnd(false); return false; }
       if (S.playing) { greeting.pause(); greeting.currentTime = 0; }
       S.mode = "greeting"; S.playing = true; switchAt = performance.now();
+      dispatchEvent(new CustomEvent("card:greeting", { detail: true }));
       greeting.currentTime = 0; greeting.muted = false;
       greeting.play().catch(() => {});
       let pointed = false;
@@ -135,7 +136,7 @@
         requestAnimationFrame(tick);
       };
       tick();
-      greeting.onended = () => { S.playing = false; switchAt = performance.now(); S.mode = S.hasStanding ? "standing" : "placeholder"; onEnd && onEnd(true); };
+      greeting.onended = () => { S.playing = false; switchAt = performance.now(); dispatchEvent(new CustomEvent("card:greeting", { detail: false })); S.mode = S.hasStanding ? "standing" : "placeholder"; onEnd && onEnd(true); };
       return true;
     };
     return S;

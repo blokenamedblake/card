@@ -48,6 +48,30 @@ window.CARD = {
     loopGlitch: true                  // glitch burst where the video loops
   },
 
+  // ---- Projects (used by the easter eggs; 'flyby' = "plane" or an emoji that flies across the page) ----
+  projects: [
+    { name: "SkyDrift", icon: "✈️", flyby: "plane", url: "", text: "A paper-plane flying game. (Placeholder: real details coming.)" },
+    { name: "HandToys", icon: "🖐️", flyby: "🖐️",   url: "", text: "Play with toys using just your hands and the camera. (Placeholder.)" }
+  ],
+
+  // ---- Easter eggs ----
+  eggs: {
+    flybys: true,                     // projects fly across the page now and then; tap to catch
+    flyEvery: [12, 25],               // seconds between fly-bys (random in this range)
+    cameraBonus: true,                // "✌️ Bonus" button: show the gesture to the camera to unlock a secret level
+    gesture: "Victory",               // Victory, Thumb_Up, Open_Palm, Pointing_Up, ILoveYou, Closed_Fist
+    gestureEmoji: "✌️"
+  },
+
+  // ---- Background music (made in the browser; plays only after the ♫ Music tap) ----
+  music: {
+    on: true,                         // false = no music button
+    volume: 0.5,                      // 0 to 1
+    bpm: 96,                          // speed
+    everyBars: 4,                     // a voice snippet every N bars
+    snippets: [[0.42, 0.98], [1.42, 2.6], [4.95, 7.5]]   // [start, end] seconds in greeting.mp4: "G'day", "I'm Blake from Bseven", "I ponder the universe…"
+  },
+
   // ---- Media (put files in the media folder with these names) ----
   media: {
     standing: "media/standing.mp4",   // 10 s silent loop of you
