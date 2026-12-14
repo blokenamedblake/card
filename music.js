@@ -24,15 +24,20 @@
     bus = ac.createGain(); bus.connect(master);
     delay = ac.createDelay(1); delay.delayTime.value = 60 / M.bpm * .75;
     const fb = ac.createGain(); fb.gain.value = .3; delay.connect(fb); fb.connect(delay); delay.connect(bus);
-    // "Far away" voice chain: thin it out, push it back into a big room with a slow echo
-    const hp = ac.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 450;
-    const lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 2400;
+    // Voice chain: thin, slightly far away, then ONE soft whispery repeat (no echo-echo-echo)
+    const E = Object.assign({ delay: .38, level: .3, room: 1.2 }, M.echo || {});
+    const hp = ac.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 350;
+    const lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 3200;
     voiceIn = ac.createGain(); voiceIn.gain.value = 1.1; voiceIn.connect(hp); hp.connect(lp);
-    const dry = ac.createGain(); dry.gain.value = .35; lp.connect(dry); dry.connect(bus);
-    verb = ac.createConvolver(); verb.buffer = room(3.2); const wet = ac.createGain(); wet.gain.value = 1.1;
+    const dry = ac.createGain(); dry.gain.value = .75; lp.connect(dry); dry.connect(bus);
+    verb = ac.createConvolver(); verb.buffer = room(E.room); const wet = ac.createGain(); wet.gain.value = .35;
     lp.connect(verb); verb.connect(wet); wet.connect(bus);
-    const echo = ac.createDelay(1.5); echo.delayTime.value = .42; const efb = ac.createGain(); efb.gain.value = .38;
-    const eg = ac.createGain(); eg.gain.value = .45; lp.connect(echo); echo.connect(efb); efb.connect(echo); echo.connect(eg); eg.connect(bus);
+    // Single repeat: no feedback loop; breathy (low end and body cut, airy top kept), quiet, a touch of room
+    const echo = ac.createDelay(1.5); echo.delayTime.value = E.delay;
+    const whp = ac.createBiquadFilter(); whp.type = "highpass"; whp.frequency.value = 1600;
+    const wpk = ac.createBiquadFilter(); wpk.type = "peaking"; wpk.frequency.value = 5000; wpk.gain.value = 6;
+    const eg = ac.createGain(); eg.gain.value = E.level;
+    hp.connect(echo); echo.connect(whp); whp.connect(wpk); wpk.connect(eg); eg.connect(bus); eg.connect(verb);
     // Load every voice file once
     for (const v of voices) if (!bufs[v.file]) bufs[v.file] = fetch(v.file).then(r => r.arrayBuffer()).then(a => ac.decodeAudioData(a)).catch(() => null);
   }
