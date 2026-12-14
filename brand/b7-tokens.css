@@ -28,13 +28,22 @@
   --b7-mint:     #5EFFC4;  /* hologram mint. Screens and glow only. */
   --b7-teal:     #1F6F78;  /* far hills, deep water */
   --b7-moss:     #3F7D5C;  /* grass, leaves */
-  --b7-silver:   #C0C4CC;  /* the beard. Chrome, quiet text. */
+  --b7-silver:   #C0C4CC;  /* chrome, small grey text */
+  --b7-white:    #FFFFFF;  /* names, values */
+  --b7-blue-dark:  #124A5A;  /* dashed dividers */
+  --b7-pink-light: #FFC0D8;  /* pink button border */
+  --b7-pink-dark:  #9C2F5A;  /* pink button under-edge */
+  --b7-crt:      #02080C;  /* inside a CRT screen */
+  --b7-bezel-1:  #2A2A2A;  /* CRT bezel gradient, 145deg */
+  --b7-bezel-2:  #0D0D0D;
+  --b7-bezel-ring: #333333;
 
   /* ---------- 2. JOBS (semantic – use these in projects) ---------- */
   --b7-bg:          var(--b7-ink);
-  --b7-surface:     #17132A;                 /* cards, panels */
-  --b7-surface-2:   #221C3D;                 /* raised panel / hover */
-  --b7-text:        var(--b7-cream);
+  --b7-surface:     #101018;                 /* cards, panels */
+  --b7-surface-2:   #171725;                 /* raised panel / hover */
+  --b7-text:        var(--b7-blue);          /* body text glows Miami blue (card design E) */
+  --b7-text-strong: var(--b7-white);         /* names, values */
   --b7-text-soft:   var(--b7-silver);
   --b7-text-faint:  #8C86A3;
   --b7-accent:      var(--b7-pink);          /* main action, links */
@@ -42,7 +51,7 @@
   --b7-highlight:   var(--b7-gold);          /* small wins, badges */
   --b7-glow:        var(--b7-amber);         /* warm light, halos */
   --b7-screen:      var(--b7-mint);          /* anything "on a screen" */
-  --b7-line:        rgba(246, 233, 210, .14);/* borders, dividers */
+  --b7-line:        var(--b7-blue-dark);     /* borders, dashed dividers */
   --b7-good:        var(--b7-moss);
   --b7-warn:        var(--b7-amber);
   --b7-bad:         var(--b7-coral);
@@ -62,19 +71,25 @@
   --b7-scene-light: #FFC9A0;  /* sunlight on the islands */
   --b7-scene-cloud: #FFD6DC;
   --b7-scene-petal: #F0508C;  /* petals on the breeze */
+  --b7-grid:        #2FB4D6;  /* neon grid on the ground */
+  --b7-sun-top:     #FFD23F;  /* striped sun, top */
+  --b7-sun-bottom:  #F0508C;  /* striped sun, bottom */
+  --b7-ridge:       #1B1435;  /* mountains */
+  --b7-ridge-edge:  #F0508C;  /* neon edge on the mountains */
   --b7-stars:    .25;      /* 0 = no stars, 1 = full night */
   --b7-sun-height: 70;     /* sun height above the sea (scene units) */
 
   /* ---------- 4. TYPE ---------- */
-  --b7-font-display: "Quicksand", "Nunito", system-ui, sans-serif; /* the wordmark, big moments (wide tracking) */
-  --b7-font-body:    "Nunito", system-ui, "Segoe UI", sans-serif;/* everything you read */
-  --b7-font-pixel:   "Press Start 2P", monospace;                 /* tiny labels, game bits */
-  --b7-font-mono:    "VT323", ui-monospace, monospace;            /* screens, code, stats */
-  --b7-fonts-url:    "https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500;700&family=Nunito:wght@400;600;800&family=Press+Start+2P&family=VT323&display=swap";
+  --b7-font-display: "Press Start 2P", monospace;                 /* B.SEVEN, names, headings, buttons. UPPER CASE */
+  --b7-font-body:    "VT323", ui-monospace, monospace;            /* body text, stats, links */
+  --b7-font-pixel:   "Press Start 2P", monospace;                 /* tiny labels (1UP, HI-SCORE) */
+  --b7-font-mono:    "VT323", ui-monospace, monospace;            /* screens, code */
+  --b7-font-read:    "Nunito", system-ui, "Segoe UI", sans-serif;/* long documents only (guides, forms) */
+  --b7-fonts-url:    "https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Press+Start+2P&family=VT323&display=swap";
 
   --b7-text-xs:  .78rem;
   --b7-text-sm:  .9rem;
-  --b7-text-md:  1.05rem;
+  --b7-text-md:  1.25rem;  /* VT323 runs small */
   --b7-text-lg:  1.35rem;
   --b7-text-xl:  clamp(1.6rem, 4vw, 2.2rem);
   --b7-text-hero:clamp(4rem, 16vw, 11rem);
@@ -87,6 +102,9 @@
   --b7-radius:    14px;
   --b7-radius-lg: 26px;
   --b7-shadow-cel: 4px 4px 0 rgba(0, 0, 0, .55);             /* hard cartoon shadow */
+  --b7-glow-blue: 0 0 6px rgba(47, 180, 214, .6);             /* card body text glow */
+  --b7-glow-pink: 0 0 6px rgba(240, 80, 140, .6);
+  --b7-name: 0 0 10px var(--b7-blue), 3px 3px 0 var(--b7-pink); /* the card's name style */
   --b7-shadow-soft: 0 18px 40px -14px rgba(0, 0, 0, .7);
   --b7-shadow-glow: 0 0 24px -4px var(--b7-glow);
   --b7-chroma: -2px 0 0 var(--b7-pink), 2px 0 0 var(--b7-blue); /* VHS colour split */
@@ -116,6 +134,7 @@
   --b7-sun: #FFF6D8; --b7-sun-glow: #FFE08A;
   --b7-scene-top: #3A8FE0; --b7-scene-hor: #FFE6CC; --b7-scene-sea: #2FB4D6; --b7-scene-crest: #FFFFFF;
   --b7-scene-light: #FFF4E0; --b7-scene-cloud: #FFFFFF; --b7-scene-petal: #FF9EC4;
+  --b7-grid: #F0508C; --b7-sun-top: #FFF3B0; --b7-sun-bottom: #FFD23F; --b7-ridge: #3A6FB0; --b7-ridge-edge: #FFFFFF;
   --b7-stars: 0; --b7-sun-height: 300; --b7-glow: var(--b7-gold);
 }
 [data-b7-time="dusk"] {
@@ -123,6 +142,7 @@
   --b7-sun: #FFD9A0; --b7-sun-glow: #FF7A4F;
   --b7-scene-top: #3A1F6E; --b7-scene-hor: #FF8A6B; --b7-scene-sea: #5B4FC0; --b7-scene-crest: #FFD2B0;
   --b7-scene-light: #FFB98A; --b7-scene-cloud: #FFB0A8; --b7-scene-petal: #FFD23F;
+  --b7-grid: #F0508C; --b7-sun-top: #FFB45C; --b7-sun-bottom: #F0508C; --b7-ridge: #2A1747; --b7-ridge-edge: #FFB45C;
   --b7-stars: .3; --b7-sun-height: 25; --b7-glow: var(--b7-pink);
 }
 [data-b7-time="night"] {
@@ -130,13 +150,15 @@
   --b7-sun: #E8EEF5; --b7-sun-glow: #7FA3D9;
   --b7-scene-top: #070A22; --b7-scene-hor: #22305E; --b7-scene-sea: #12345A; --b7-scene-crest: #9FE8FF;
   --b7-scene-light: #A8C8FF; --b7-scene-cloud: #3F4A7F; --b7-scene-petal: #5EFFC4;
+  --b7-grid: #2FB4D6; --b7-sun-top: #E8EEF5; --b7-sun-bottom: #7FA3D9; --b7-ridge: #0B0F22; --b7-ridge-edge: #2FB4D6;
   --b7-stars: 1; --b7-sun-height: 220; --b7-glow: var(--b7-blue);
 }
 
 /* PAPER – a light theme for print, docs and forms: data-b7-theme="paper" */
 [data-b7-theme="paper"] {
   --b7-bg: var(--b7-cream); --b7-surface: #FFF7E8; --b7-surface-2: #F1E1C4;
-  --b7-text: #241B33; --b7-text-soft: #4E4562; --b7-text-faint: #8A7F95;
+  --b7-text: #241B33; --b7-text-strong: #0B0B0F; --b7-text-soft: #4E4562; --b7-text-faint: #8A7F95;
+  --b7-font-body: var(--b7-font-read); --b7-text-md: 1.05rem;
   --b7-line: rgba(36, 27, 51, .15); --b7-accent: #C93A72; --b7-accent-2: #1C88A6;
   --b7-shadow-cel: 4px 4px 0 rgba(36, 27, 51, .18); --b7-grain: .05;
 }
