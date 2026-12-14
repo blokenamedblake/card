@@ -16,6 +16,17 @@
       if (v) el.textContent = v; else if (el.hasAttribute("data-hide-empty")) el.remove();
     });
     document.title = `${fullName()} · ${C.company}`;
+    // Card link (e.g. in PLAYER 1): tap = share sheet, or copy if sharing isn't available
+    const url = C.cardUrl || new URL("./", location.href).href;
+    $$("[data-share]").forEach(el => {
+      if (C.showCardLink === false) return el.remove();
+      el.textContent = url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+      el.onclick = async e => {
+        e.preventDefault();
+        try { if (navigator.share) return await navigator.share({ title: fullName(), url }); } catch (x) { if (x.name === "AbortError") return; }
+        try { await navigator.clipboard.writeText(url); const o = el.textContent; el.textContent = "✓ LINK COPIED"; setTimeout(() => el.textContent = o, 1600); } catch {}
+      };
+    });
     const H = C.headings || {};
     $$("[data-h]").forEach(el => { const v = H[el.dataset.h]; if (v) el.textContent = (el.dataset.pre || "") + (el.dataset.pre ? v.toUpperCase() : v); });
   }
@@ -110,8 +121,10 @@
       if (C.effects && C.effects.loopGlitch === false) return 0;
       let k = 0;
       if (S.mode === "standing" && standing.duration) {
-        const t = standing.currentTime, e = Math.min(t, standing.duration - t);
-        if (e < .35) k = 1 - e / .35;
+        const F = C.effects || {}, d = standing.duration, t = standing.currentTime;
+        const half = (F.glitchLen ?? .35) / 2;                     // seconds each side of a crackle point
+        const pts = [0, d, ...(F.glitchAt || []).map(f => f * d)];  // loop seam + extra points (fractions of the clip)
+        for (const p of pts) { const e = Math.abs(t - p); if (e < half) k = Math.max(k, 1 - e / half); }
       }
       const s = (performance.now() - switchAt) / 400;
       if (s < 1) k = Math.max(k, 1 - s);
@@ -271,11 +284,44 @@
     ctx.restore();
   }
 
+  /* ---------- Hologram look: see-through, glowing, flickering projection ----------
+     pic = canvas with the finished (tinted) picture. Draws onto ctx. */
+  let flickUntil = 0, flickK = 0;
+  const small = document.createElement("canvas");
+  function holo(ctx, pic, w, h, ms, colour) {
+    const F = C.effects || {}, a = F.holoAlpha ?? .78;
+    ctx.save();
+    ctx.fillStyle = "#000"; ctx.fillRect(0, 0, w, h);
+    const [r, g, b] = rgb(colour);
+    // projector backdrop: soft beam from below + faint grid, which shows THROUGH the person
+    const beam = ctx.createRadialGradient(w / 2, h * 1.05, 4, w / 2, h * .9, h * .9);
+    beam.addColorStop(0, `rgba(${r},${g},${b},.35)`); beam.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = beam; ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = `rgba(${r},${g},${b},.16)`; ctx.lineWidth = 1; ctx.beginPath();
+    for (let x = 0; x <= w; x += 20) { ctx.moveTo(x + .5, 0); ctx.lineTo(x + .5, h); }
+    for (let y = (ms / 60) % 20; y <= h; y += 20) { ctx.moveTo(0, y + .5); ctx.lineTo(w, y + .5); }
+    ctx.stroke();
+    // flicker: the projector dips now and then
+    if (ms > flickUntil && Math.random() < (F.holoFlicker ?? .012)) { flickUntil = ms + 40 + Math.random() * 90; flickK = .35 + Math.random() * .45; }
+    const f = ms < flickUntil ? 1 - flickK : .92 + Math.sin(ms / 70) * .04 + Math.random() * .04;
+    // glow: blurred copy (cheap blur = shrink then stretch)
+    small.width = w / 6 | 0; small.height = h / 6 | 0;
+    const sc = small.getContext("2d"); sc.clearRect(0, 0, small.width, small.height); sc.drawImage(pic, 0, 0, small.width, small.height);
+    ctx.globalCompositeOperation = "lighter";
+    ctx.globalAlpha = .55 * f; ctx.imageSmoothingEnabled = true; ctx.drawImage(small, 0, 0, w, h);
+    // the person, see-through (added light, not painted over)
+    ctx.globalAlpha = a * f; ctx.drawImage(pic, 0, 0);
+    // scanlines
+    ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = .28; ctx.fillStyle = "#000";
+    for (let y = 0; y < h; y += 3) ctx.fillRect(0, y, w, 1);
+    ctx.restore();
+  }
+
   /* ---------- Glow helper for "Save contact" ---------- */
   function glow(el, secs) { if (!el) return; el.classList.add("glow"); setTimeout(() => el.classList.remove("glow"), secs * 1000); }
 
   /* ---------- Hex colour to rgb ---------- */
   function rgb(hex) { const n = parseInt(hex.replace("#", ""), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
 
-  window.Card = { C, $, $$, esc, fillFields, saveContact, renderList, createSource, glow, glitch, rgb, fullName, attachTouch };
+  window.Card = { C, $, $$, esc, fillFields, saveContact, renderList, createSource, glow, glitch, rgb, fullName, attachTouch, holo };
 })();

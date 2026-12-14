@@ -113,6 +113,12 @@
       cam.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: 480, height: 360 }, audio: false });
       if (cam.done) return cam.stream.getTracks().forEach(t => t.stop());
       document.body.appendChild(wrap); video.srcObject = cam.stream; await video.play();
+      // Camera taken away (permission removed, another app, tab hidden): hide the circle and flip the switch off
+      const mine = cam, lost = () => { if (cam === mine && !cam.done) { secretsOff(); sw.input.checked = false; sw.hint.textContent = "Camera off · switch on to try again"; } };
+      cam.stream.getTracks().forEach(t => { t.addEventListener("ended", lost); t.addEventListener("mute", () => setTimeout(() => t.muted && lost(), 1500)); });
+      navigator.permissions?.query({ name: "camera" }).then(st => { st.onchange = () => st.state !== "granted" && lost(); }).catch(() => {});
+      let seen = video.currentTime, stuck = 0;
+      cam.watch = setInterval(() => { if (video.currentTime === seen) { if (++stuck >= 3) lost(); } else { seen = video.currentTime; stuck = 0; } }, 1000);
       sw.hint.textContent = "Loading…";
       const { FilesetResolver, GestureRecognizer } = await import("./vendor/mediapipe/vision_bundle.mjs");
       const files = await FilesetResolver.forVisionTasks(new URL("vendor/mediapipe/wasm", location.href).href);
@@ -142,7 +148,7 @@
   }
   function secretsOff() {
     if (!cam) return;
-    cam.done = true; cam.stream && cam.stream.getTracks().forEach(t => t.stop()); cam.wrap.remove(); cam = null;
+    cam.done = true; clearInterval(cam.watch); cam.stream && cam.stream.getTracks().forEach(t => t.stop()); cam.wrap.remove(); cam = null;
   }
   function reward() { E.reward === "projects" ? secretLevel() : hearts(); }
 
