@@ -6,8 +6,8 @@
    ===================================================================== */
 window.CARD = {
 
-  // Which design the NFC link opens: "a" (Projector), "b" (Foil), "c" (Arcade)
-  design: "a",
+  // Which design the NFC link opens: "a" (Projector), "b" (Foil), "c" (Arcade), "d" (Blake: Miami colours)
+  design: "d",
 
   // ---- Who you are ----
   firstName: "Blake",
@@ -50,9 +50,12 @@ window.CARD = {
     pointFor: 2.5                     // how many seconds the button glows
   },
 
-  // ---- Hologram tuning (design A) ----
+  // ---- Hologram colour for design D (Blake style: Miami blue; pink = "#F0508C") ----
+  hologramD: { colour: "#2FB4D6" },
+
+  // ---- Hologram tuning (designs A and D) ----
   hologram: {
-    colour: "#2FB4D6",                // Miami blue. Try "#F0508C" (Miami pink)
+    colour: "#5effc4",                // mint. Try "#5ec8ff" (blue) or "#ff5ec8" (pink)
     keyThreshold: 55                  // raise if wall shows as dots, lower if you lose bits of you
   }
 };
