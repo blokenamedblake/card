@@ -4,6 +4,8 @@
 <script src="config.js"></script>
 <script>
   // Sends the tap to the design chosen in config.js
-  var d = (window.CARD && window.CARD.design || "a").toLowerCase();
-  location.replace(({a:"a.html",b:"b.html",c:"c.html",d:"d.html",e:"e.html"})[d] || "a.html");
+  var C = window.CARD, q = location.search;
+  if (/[?&]preview=1/.test(q)) { try { C = JSON.parse(localStorage.getItem("cardDraft")) || C; } catch (e) {} }
+  var d = (C && C.design || "a").toLowerCase();
+  location.replace((({a:"a.html",b:"b.html",c:"c.html",d:"d.html",e:"e.html"})[d] || "a.html") + q);
 </script></head><body>Loading…</body></html>

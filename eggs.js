@@ -14,6 +14,7 @@
   .egg-toast b{display:block;font-size:18px;margin-bottom:4px;color:#F0508C}
   .egg-toast a{display:inline-block;margin-top:10px;padding:8px 14px;border-radius:999px;background:#2FB4D6;color:#0B0B0F;font-weight:700;text-decoration:none}
   .egg-switch{position:fixed;left:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.6);color:#fff;font:13px system-ui;backdrop-filter:blur(8px);cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .egg-switch.inline{position:relative;left:auto;bottom:auto;z-index:2;display:inline-flex;margin:0 0 12px;font-family:system-ui;text-shadow:none}
   .egg-switch input{position:absolute;opacity:0;pointer-events:none}
   .egg-track{width:36px;height:20px;border-radius:999px;background:#555;position:relative;transition:.2s;flex:none}
   .egg-track i{position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}
@@ -192,7 +193,11 @@
       if (sw.input.checked) secretsOn(sw);
       else { secretsOff(); sw.hint.textContent = "Requires camera permission"; }
     };
-    document.body.appendChild(w);
+    const place = E.secretsPlace || "things", list = document.getElementById("things");
+    if (place !== "corner" && list) {
+      w.classList.add("inline");
+      if (place === "list") list.appendChild(w); else list.parentNode.insertBefore(w, list);
+    } else document.body.appendChild(w);
   }
 
   document.addEventListener("DOMContentLoaded", () => {

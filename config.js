@@ -19,6 +19,13 @@ window.CARD = {
   phone:     "+61 416 248 470",        // goes in the saved contact – leave "" to remove
   showPhoneOnPage: false,              // true = also show the number on the page
 
+  // ---- Section headings ("" = use the design's own heading) ----
+  headings: {
+    about:   "",                      // e.g. "About me"
+    contact: "",                      // e.g. "Get in touch"
+    things:  ""                       // e.g. "Things I do"
+  },
+
   // ---- Emails ----
   emails: [
     { label: "Personal",        address: "blokenamedblake@gmail.com" },
@@ -64,6 +71,7 @@ window.CARD = {
     flybys: true,                     // projects fly across the page now and then; tap to catch
     flyEvery: [12, 25],               // seconds between fly-bys (random in this range)
     secrets: true,                    // "Secrets" switch (starts OFF; camera only turns on when the visitor switches it on)
+    secretsPlace: "things",           // where the switch sits: "things" (beside the Things I do heading), "list" (inside the list), "corner" (bottom left)
     gesture: "Middle_Finger",         // Middle_Finger, or a built-in: Victory, Thumb_Up, Open_Palm, Pointing_Up, ILoveYou, Closed_Fist
     reward: "hearts"                  // "hearts" = hearts rush at the screen, "projects" = secret level with your projects
   },
@@ -74,6 +82,7 @@ window.CARD = {
     volume: 0.5,                      // 0 to 1
     bpm: 96,                          // speed
     everyBars: 4,                     // a voice snippet every N bars
+    voiceFile: "media/voice.m4a",     // your greeting audio only (works on iPhone too)
     snippets: [[0.42, 0.98], [1.42, 2.6], [4.95, 7.5]]   // [start, end] seconds in greeting.mp4: "G'day", "I'm Blake from Bseven", "I ponder the universe…"
   },
 

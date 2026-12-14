@@ -1,5 +1,7 @@
 /* Shared code for all 3 designs. You should not need to edit this file. */
 (function () {
+  // Preview from admin.html: use the unpublished draft on this device
+  if (/[?&]preview=1/.test(location.search)) { try { const d = JSON.parse(localStorage.getItem("cardDraft")); if (d) window.CARD = d; } catch {} }
   const C = window.CARD;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -14,6 +16,8 @@
       if (v) el.textContent = v; else if (el.hasAttribute("data-hide-empty")) el.remove();
     });
     document.title = `${fullName()} · ${C.company}`;
+    const H = C.headings || {};
+    $$("[data-h]").forEach(el => { const v = H[el.dataset.h]; if (v) el.textContent = (el.dataset.pre || "") + (el.dataset.pre ? v.toUpperCase() : v); });
   }
 
   /* ---------- Contact file (.vcf) ---------- */
@@ -40,7 +44,9 @@
     if (photo) L.push(`PHOTO;ENCODING=b;TYPE=JPEG:${photo}`);
     L.push("END:VCARD");
     const fold = l => l.length <= 75 ? l : l.match(/.{1,74}/g).join("\r\n ");   // vCard line folding
-    const blob = new Blob([L.map(fold).join("\r\n") + "\r\n"], { type: "text/vcard" });
+    const iOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const blob = new Blob([L.map(fold).join("\r\n") + "\r\n"], { type: iOS ? "text/x-vcard" : "text/vcard" });
+    if (iOS) { location.href = URL.createObjectURL(blob); return; }   // iPhone: opens the "Create New Contact" card
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = `${fullName().replace(/\s+/g, "_") || "contact"}.vcf`;
@@ -119,7 +125,7 @@
       if (!E.demon || !demon.complete || !demon.naturalWidth) return null;
       if (now >= nextFlash) {
         if (!burst) burst = 1 + Math.floor(Math.random() * 3);
-        flash = { until: now + 50 + Math.random() * 110, x: Math.random(), s: .75 + Math.random() * .45, flip: Math.random() < .5, a: .14 + Math.random() * .16 };
+        flash = { until: now + 50 + Math.random() * 110, x: Math.random(), s: .75 + Math.random() * .45, flip: Math.random() < .5, a: .08 + Math.random() * .1 };
         burst--;
         nextFlash = burst ? now + 60 + Math.random() * 140 : now + (every[0] + Math.random() * (every[1] - every[0])) * 1000;
       }
