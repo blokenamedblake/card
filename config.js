@@ -106,6 +106,16 @@ window.CARD = {
     pointFor: 2.5                     // how many seconds the button glows
   },
 
+  // ---- Visitor stats + skill voting (free Google Sheet; set-up steps in stats/SETUP.md) ----
+  stats: {
+    url: "",                          // your Apps Script web app link (ends in /exec). "" = all stats OFF
+    voting: true,                     // visitors can rate your skills with sliders
+    voteButton: "⭐ Rate my skills",   // text on the vote button
+    showAverage: false,               // show the visitors' average next to each skill
+    minVotes: 3,                      // only show an average once this many people voted
+    privacyNote: "Anonymous stats: this page counts visits and skill votes. No names, emails or IP addresses are kept."
+  },
+
   // ---- Hologram colour for design D (Blake style: Miami blue; pink = "#F0508C") ----
   hologramD: { colour: "#2FB4D6" },
 
