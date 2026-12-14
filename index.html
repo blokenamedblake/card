@@ -1,0 +1,9 @@
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loading…</title><style>body{background:#000;color:#5effc4;font:16px system-ui;display:grid;place-items:center;height:100vh;margin:0}</style>
+<script src="config.js"></script>
+<script>
+  // Sends the tap to the design chosen in config.js
+  var d = (window.CARD && window.CARD.design || "a").toLowerCase();
+  location.replace(({a:"a.html",b:"b.html",c:"c.html"})[d] || "a.html");
+</script></head><body>Loading…</body></html>

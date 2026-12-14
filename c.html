@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000">
+<title>Card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<script src="common.js"></script>
+<style>
+  :root { --g: #2FB4D6; --gd: #124a5a; --y: #F0508C; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #0B0B0F; color: var(--g); font-family: VT323, monospace; font-size: 21px; }
+  body { min-height: 100dvh; overflow-x: hidden; text-shadow: 0 0 6px rgba(47,180,214,.6); }
+  body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 50;
+    background: repeating-linear-gradient(to bottom, rgba(0,0,0,.22) 0 2px, transparent 2px 4px), radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,.6));
+    animation: fl .12s steps(2) infinite; }
+  @keyframes fl { 50% { opacity: .93 } }
+  a { color: inherit; text-decoration: none; }
+  .px { font-family: "Press Start 2P", monospace; }
+  main { max-width: 440px; margin: 0 auto; padding: max(18px, env(safe-area-inset-top)) 16px 40px; }
+
+  #boot { position: fixed; inset: 0; background: #000; z-index: 40; padding: 24px 18px; white-space: pre-wrap; font-size: 20px; transition: opacity .4s; }
+  #boot.done { display: none; }
+  #boot.done { opacity: 0; pointer-events: none; }
+
+  .hdr { display: flex; justify-content: space-between; font-size: 10px; color: var(--y); text-shadow: 0 0 6px rgba(240,80,140,.6); }
+  .bezel { margin: 14px 0 12px; padding: 14px; border-radius: 22px; background: linear-gradient(145deg, #2a2a2a, #0d0d0d); box-shadow: 0 0 0 2px #333, 0 18px 40px -10px rgba(47,180,214,.25); }
+  .screen { position: relative; aspect-ratio: 3/4; border-radius: 18px / 24px; overflow: hidden; background: #02080c;
+    box-shadow: inset 0 0 40px rgba(0,0,0,.9), inset 0 0 6px rgba(47,180,214,.4); }
+  #crt { width: 100%; height: 100%; image-rendering: pixelated; display: block; filter: blur(.4px) brightness(1.15); }
+  .screen .ov { position: absolute; left: 10px; right: 10px; display: flex; justify-content: space-between; font-size: 9px; }
+  .ov.t { top: 10px; } .ov.b { bottom: 10px; }
+  .rec { animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0 } }
+  .p1 { text-align: center; }
+  .p1 .nm { font-size: clamp(22px, 7.5vw, 30px); color: #fff; text-shadow: 0 0 10px var(--g); margin: 6px 0; }
+  .stats { display: grid; grid-template-columns: auto 1fr; gap: 0 12px; margin: 8px auto 0; width: fit-content; text-align: left; font-size: 20px; }
+  .stats dt { color: var(--y); } .stats dd { color: #FFFFFF; }
+
+  .btn { display: block; width: 100%; min-height: 58px; margin-top: 12px; border-radius: 6px; cursor: pointer; font: 12px "Press Start 2P", monospace; letter-spacing: .05em; }
+  .hear { background: #000; color: var(--g); border: 3px solid var(--g); box-shadow: 0 0 14px rgba(47,180,214,.5), inset 0 0 14px rgba(47,180,214,.3); }
+  .hear .ic { animation: blink 1s steps(1) infinite; }
+  .save { background: var(--y); color: #0B0B0F; border: 3px solid #ffc0d8; text-shadow: none; box-shadow: 0 6px 0 #9c2f5a; transition: transform .2s, box-shadow .2s; }
+  .save:active { transform: translateY(4px); box-shadow: 0 2px 0 #9c2f5a; }
+  .save.glow { animation: pulse .35s steps(2) infinite; box-shadow: 0 0 24px 8px rgba(240,80,140,.9), 0 6px 0 #9c2f5a; }
+  @keyframes pulse { 50% { background: #fff; } }
+
+  h2 { font: 11px "Press Start 2P", monospace; color: var(--y); margin: 30px 0 12px; text-shadow: 0 0 6px rgba(240,80,140,.6); }
+  .menu a { display: block; padding: 10px 6px; border-bottom: 1px dashed var(--gd); overflow-wrap: anywhere; }
+  .menu a::before { content: "  "; white-space: pre; }
+  .menu a:hover::before, .menu a:focus::before { content: "▶ "; }
+  .menu small { color: var(--y); display: block; font-size: 18px; }
+  .skill { margin-bottom: 12px; }
+  .skill .row { display: flex; justify-content: space-between; color: #fff; }
+  .skill .lv { color: var(--y); }
+  .bar { height: 12px; border: 2px solid var(--g); margin: 3px 0 2px; padding: 1px; }
+  .bar i { display: block; height: 100%; background: repeating-linear-gradient(90deg, var(--g) 0 8px, transparent 8px 10px); width: 0; transition: width 1.2s steps(20); }
+  .skill p { font-size: 18px; color: #C0C4CC; }
+  footer { text-align: center; margin-top: 30px; font: 9px "Press Start 2P", monospace; line-height: 2; opacity: .7; }
+</style>
+</head>
+<body>
+  <div id="boot"></div>
+  <main>
+    <div class="hdr px"><span>1UP</span><span>HI-SCORE 999999</span></div>
+    <div class="bezel"><div class="screen">
+      <canvas id="crt" width="96" height="128"></canvas>
+      <div class="ov t px"><span class="rec">● LIVE</span><span id="ch">CH 07</span></div>
+      <div class="ov b px"><span id="st">STANDBY</span><span id="tc">00:00</span></div>
+    </div></div>
+
+    <div class="p1">
+      <div class="px" style="font-size:10px">PLAYER 1</div>
+      <div class="nm px" data-f="firstName"></div>
+      <dl class="stats">
+        <dt>CLASS</dt><dd data-f="title"></dd>
+        <dt>GUILD</dt><dd data-f="company"></dd>
+        <dt>ZONE</dt><dd data-f="location"></dd>
+      </dl>
+    </div>
+
+    <button class="btn hear" id="hear"><span class="ic">▶</span> INSERT COIN</button>
+    <button class="btn save" id="save">SAVE GAME ＋</button>
+    <p style="text-align:center;margin-top:8px;font-size:18px;opacity:.7">(Hear me) · (Save my contact)</p>
+
+    <h2>&gt; QUEST</h2><p data-f="tagline"></p>
+    <h2>&gt; CONTACT</h2><div class="menu" id="contact"></div>
+    <h2>&gt; SKILLS</h2><div id="things"></div>
+    <footer>GAME OVER? NEVER.<br>© <span data-f="company"></span></footer>
+  </main>
+
+<script>
+(() => {
+  const { C, $, $$, esc, fillFields, saveContact, renderList, createSource, glow } = Card;
+  fillFields();
+  renderList("#contact", [
+    ...(C.emails || []).map(e => ({ href: `mailto:${e.address}`, k: `EMAIL · ${e.label}`, v: e.address })),
+    ...(C.phone ? [{ href: `tel:${C.phone.replace(/\s/g, "")}`, k: "PHONE", v: C.phone }] : []),
+    ...(C.links || []).map(l => ({ href: l.url, k: "LINK", v: l.label, ext: 1 }))
+  ], r => `<a href="${esc(r.href)}" ${r.ext ? 'target="_blank" rel="noopener"' : ""}><small>${esc(r.k.toUpperCase())}</small>${esc(r.v)}</a>`);
+  renderList("#things", C.thingsIDo, t => `<div class="skill"><div class="row"><span>${esc(t.icon)} ${esc(t.title)}</span><span class="lv">LV ${esc(t.level ?? 50)}</span></div><div class="bar"><i data-w="${Math.max(1, Math.min(99, t.level ?? 50))}"></i></div><p>${esc(t.text)}</p></div>`);
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.style.width = e.target.dataset.w + "%"; io.unobserve(e.target); } }));
+  $$(".bar i").forEach(b => io.observe(b));
+
+  /* ---- Boot sequence (tap to skip) ---- */
+  const boot = $("#boot");
+  const lines = [`${(C.company || "").toUpperCase()} OS v7.0`, "(C) " + new Date().getFullYear(), "", "MEMORY CHECK ...... 640K OK", "LOADING PLAYER 1 ...", `> ${Card.fullName().toUpperCase()}`, "", "READY."];
+  let li = 0, ci = 0, txt = "";
+  const endBoot = () => boot.classList.add("done");
+  boot.onclick = endBoot;
+  if (location.hash === "#skip") endBoot();
+  (function type() {
+    if (boot.classList.contains("done")) return;
+    if (li >= lines.length) return setTimeout(endBoot, 350);
+    const L = lines[li];
+    if (ci <= L.length) { boot.textContent = txt + L.slice(0, ci++) + "█"; setTimeout(type, 10); }
+    else { txt += L + "\n"; li++; ci = 0; setTimeout(type, 60); }
+  })();
+
+  /* ---- Buttons ---- */
+  const src = createSource();
+  const saveBtn = $("#save"), hear = $("#hear"), st = $("#st");
+  saveBtn.onclick = saveContact;
+  hear.onclick = () => {
+    const ok = src.playGreeting({ onPoint: s => glow(saveBtn, s), onEnd: () => { hear.innerHTML = '<span class="ic">▶</span> INSERT COIN'; } });
+    if (ok) hear.innerHTML = "♪ PLAYING…";
+    else { hear.textContent = "COMING SOON"; setTimeout(() => hear.innerHTML = '<span class="ic">▶</span> INSERT COIN', 2000); }
+  };
+
+  /* ---- CRT renderer: video -> 4-shade green pixels ---- */
+  const crt = $("#crt"), cc = crt.getContext("2d");
+  const CW = crt.width, CH = crt.height;
+  const off = document.createElement("canvas"); off.width = CW; off.height = Math.round(CW * 16 / 9);
+  const oc = off.getContext("2d", { willReadFrequently: true });
+  const pal = [[2, 8, 12], [14, 60, 78], [47, 180, 214], [210, 240, 255]];
+  const t0 = performance.now();
+  function frame(ms) {
+    oc.fillStyle = "#000"; oc.fillRect(0, 0, off.width, off.height);
+    const r = src.draw(oc, off.width, off.height, ms / 1000);
+    const sy = Math.max(0, r.y);
+    const im = oc.getImageData(0, sy, CW, CH), d = im.data;
+    for (let i = 0; i < d.length; i += 4) {
+      const l = (d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11) / 255;
+      const q = pal[Math.min(3, Math.floor(l * 4 + ((i >> 2) % 2) * .25))];   // little dither
+      d[i] = q[0]; d[i + 1] = q[1]; d[i + 2] = q[2];
+    }
+    cc.putImageData(im, 0, 0);
+    const s = Math.floor((ms - t0) / 1000);
+    $("#tc").textContent = `${String(Math.floor(s / 60) % 100).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+    st.textContent = src.mode === "greeting" ? "AUDIO ON" : src.mode === "standing" ? "STANDBY" : "NO SIGNAL";
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
