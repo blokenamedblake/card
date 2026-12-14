@@ -58,9 +58,9 @@ window.CARD = {
   eggs: {
     flybys: true,                     // projects fly across the page now and then; tap to catch
     flyEvery: [12, 25],               // seconds between fly-bys (random in this range)
-    cameraBonus: true,                // "✌️ Bonus" button: show the gesture to the camera to unlock a secret level
-    gesture: "Victory",               // Victory, Thumb_Up, Open_Palm, Pointing_Up, ILoveYou, Closed_Fist
-    gestureEmoji: "✌️"
+    secrets: true,                    // "Secrets" switch (starts OFF; camera only turns on when the visitor switches it on)
+    gesture: "Middle_Finger",         // Middle_Finger, or a built-in: Victory, Thumb_Up, Open_Palm, Pointing_Up, ILoveYou, Closed_Fist
+    reward: "hearts"                  // "hearts" = hearts rush at the screen, "projects" = secret level with your projects
   },
 
   // ---- Background music (made in the browser; plays only after the ♫ Music tap) ----
