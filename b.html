@@ -9,6 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;800&display=swap" rel="stylesheet">
 <script src="config.js"></script>
 <script src="common.js"></script>
+<script src="music.js"></script>
+<script src="eggs.js"></script>
 <style>
   :root { --x: 50%; --y: 50%; --rx: 0deg; --ry: 0deg; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -19,7 +21,7 @@
     background: radial-gradient(circle at 20% 30%, #6b3cff 0, transparent 35%), radial-gradient(circle at 80% 20%, #00d4ff 0, transparent 30%),
                 radial-gradient(circle at 60% 80%, #ff3cac 0, transparent 35%); animation: drift 18s ease-in-out infinite alternate; }
   @keyframes drift { to { transform: rotate(25deg) scale(1.15) } }
-  main { position: relative; z-index: 1; max-width: 440px; margin: 0 auto; padding: max(22px, env(safe-area-inset-top)) 18px 40px; }
+  main { position: relative; z-index: 1; max-width: 440px; margin: 0 auto; padding: max(22px, env(safe-area-inset-top)) 18px 80px; }
 
   .wrap { perspective: 900px; margin: 6px auto 0; width: min(100%, 340px); }
   .card { position: relative; aspect-ratio: 54/86; border-radius: 24px; overflow: hidden; transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .12s ease-out;
