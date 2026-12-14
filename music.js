@@ -2,9 +2,9 @@
    with short snippets of your greeting voice dropped in. Off until someone taps the ♫ button.
    Settings: config.js → music. */
 (function () {
-  const C = window.CARD, M = Object.assign({ on: true, volume: 0.5, bpm: 96, everyBars: 4,
-    snippets: [[0.42, 0.98], [1.42, 2.6], [4.95, 7.5]] }, C.music || {});
+  const C = window.CARD, M = Object.assign({ on: true, volume: 0.5, bpm: 96, everyBars: 4, voices: [] }, C.music || {});
   if (!M.on) return;
+  const voices = (M.voices || []).filter(v => v && v.file), bufs = {};
 
   /* ---- Button ---- */
   const b = document.createElement("button");
@@ -14,7 +14,7 @@
     color: "#fff", font: "600 14px system-ui, sans-serif", backdropFilter: "blur(8px)", cursor: "pointer" });
   document.addEventListener("DOMContentLoaded", () => document.body.appendChild(b));
 
-  let ac, master, bus, delay, voiceBuf, timer, step = 0, nextT = 0, playing = false;
+  let ac, master, bus, delay, verb, voiceIn, timer, step = 0, nextT = 0, playing = false;
   const N = n => 440 * Math.pow(2, (n - 69) / 12);                  // MIDI note -> Hz
   const chords = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]];   // Am F C G
 
@@ -24,8 +24,17 @@
     bus = ac.createGain(); bus.connect(master);
     delay = ac.createDelay(1); delay.delayTime.value = 60 / M.bpm * .75;
     const fb = ac.createGain(); fb.gain.value = .3; delay.connect(fb); fb.connect(delay); delay.connect(bus);
-    // Voice: pull the audio out of the greeting video
-    fetch(M.voiceFile || C.media.greeting).then(r => r.arrayBuffer()).then(a => ac.decodeAudioData(a)).then(buf => voiceBuf = buf).catch(() => {});
+    // "Far away" voice chain: thin it out, push it back into a big room with a slow echo
+    const hp = ac.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 450;
+    const lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 2400;
+    voiceIn = ac.createGain(); voiceIn.gain.value = 1.1; voiceIn.connect(hp); hp.connect(lp);
+    const dry = ac.createGain(); dry.gain.value = .35; lp.connect(dry); dry.connect(bus);
+    verb = ac.createConvolver(); verb.buffer = room(3.2); const wet = ac.createGain(); wet.gain.value = 1.1;
+    lp.connect(verb); verb.connect(wet); wet.connect(bus);
+    const echo = ac.createDelay(1.5); echo.delayTime.value = .42; const efb = ac.createGain(); efb.gain.value = .38;
+    const eg = ac.createGain(); eg.gain.value = .45; lp.connect(echo); echo.connect(efb); efb.connect(echo); echo.connect(eg); eg.connect(bus);
+    // Load every voice file once
+    for (const v of voices) if (!bufs[v.file]) bufs[v.file] = fetch(v.file).then(r => r.arrayBuffer()).then(a => ac.decodeAudioData(a)).catch(() => null);
   }
   function env(g, t, a, peak, d) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d); }
   function osc(type, f, t, dur, peak, dest, cutoff) {
@@ -42,14 +51,21 @@
   }
   function kick(t) { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(40, t + .25);
     o.connect(g); g.connect(bus); env(g, t, .003, .9, .3); o.start(t); o.stop(t + .35); }
-  function voice(t) {
-    if (!voiceBuf || !M.snippets.length) return;
-    const [s, e] = M.snippets[Math.floor(Math.random() * M.snippets.length)];
-    const src = ac.createBufferSource(), bp = ac.createBiquadFilter(), g = ac.createGain();
-    src.buffer = voiceBuf; src.playbackRate.value = .97 + Math.random() * .06;
-    bp.type = "bandpass"; bp.frequency.value = 1600; bp.Q.value = .7;          // "radio" tone
-    src.connect(bp); bp.connect(g); g.connect(bus); g.connect(delay); g.gain.value = 1.4;
-    src.start(t, s, e - s);
+  function room(sec) {                                                    // home-made reverb (no files)
+    const len = ac.sampleRate * sec, b = ac.createBuffer(2, len, ac.sampleRate);
+    for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.5); }
+    return b;
+  }
+  let lastVoice = -1;
+  async function voice(t) {
+    if (!voices.length) return;
+    let i; do { i = Math.floor(Math.random() * voices.length); } while (voices.length > 1 && i === lastVoice);
+    lastVoice = i;
+    const v = voices[i], buf = await bufs[v.file]; if (!buf) return;
+    const src = ac.createBufferSource(); src.buffer = buf; src.playbackRate.value = .97 + Math.random() * .05;
+    src.connect(voiceIn);
+    const s = v.start || 0, e = v.end || buf.duration;
+    src.start(Math.max(t, ac.currentTime), s, e - s);
   }
   function schedule() {
     const s16 = 60 / M.bpm / 4;

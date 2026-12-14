@@ -131,10 +131,14 @@
       }
       return flash && now < flash.until ? flash : null;
     }
+    S.shake = 0; S.boom = 0;                     // shake strength (px share); boom start time (ms)
     S.current = () => S.mode === "greeting" ? greeting : S.mode === "standing" ? standing : null;
     // Draw the current frame into ctx (w x h), letterboxed to keep aspect
     S.draw = (ctx, w, h, t, fit) => {          // fit: "cover" fills the box (may trim the sides)
       let el = S.current(), sw, sh;
+      const now = performance.now();
+      if (S.boom && now - S.boom < BOOM_MS) { drawBoom(ctx, w, h, (now - S.boom) / BOOM_MS); return { x: 0, y: 0, w, h }; }
+      if (S.boom) { S.boom = 0; switchAt = now; }    // respawn with a glitch
       let real = false;
       if (el && el.readyState >= 2) { sw = el.videoWidth; sh = el.videoHeight; real = true; }
       else { ph.draw(t); el = ph.canvas; sw = el.width; sh = el.height; }
@@ -148,7 +152,8 @@
         ctx.drawImage(demon, 0, 0, iw, ih); ctx.restore();
         ctx.globalCompositeOperation = "lighten";     // you stay in front; the demon shows only through the dark parts
       }
-      ctx.drawImage(el, 0, 0, sw, srcH, x, y, dw, dh);
+      const jx = S.shake ? (Math.random() - .5) * dw * S.shake : 0, jy = S.shake ? (Math.random() - .5) * dh * S.shake * .5 : 0;
+      ctx.drawImage(el, 0, 0, sw, srcH, x + jx, y + jy, dw, dh);
       ctx.globalCompositeOperation = "source-over";
       return { x, y, w: dw, h: dh };
     };
@@ -170,7 +175,83 @@
       greeting.onended = () => { S.playing = false; switchAt = performance.now(); dispatchEvent(new CustomEvent("card:greeting", { detail: false })); S.mode = S.hasStanding ? "standing" : "placeholder"; onEnd && onEnd(true); };
       return true;
     };
+    if (window.Card) window.Card.lastSource = S; else setTimeout(() => window.Card.lastSource = S);
     return S;
+  }
+
+  /* ---------- Retro explosion (drawn inside the video box) ---------- */
+  const BOOM_MS = 2600;
+  let parts = null;
+  function drawBoom(ctx, w, h, k) {
+    const px = Math.max(3, Math.round(w / 36)), cx = w / 2, cy = h * .45;
+    if (!parts || k < .02 && parts.k > .5) parts = null;
+    if (!parts) {
+      parts = { k: 0, list: Array.from({ length: 140 }, () => { const a = Math.random() * 6.283, v = .25 + Math.random() * .9;
+        return { a, v, c: ["#ffffff", "#ffe14d", "#ffa31a", "#ff4d1a", "#b3001b"][Math.floor(Math.random() * 5)], s: 1 + Math.floor(Math.random() * 2) }; }) };
+    }
+    parts.k = k;
+    ctx.save();
+    const snap = v => Math.round(v / px) * px;                                  // chunky pixels
+    if (k < .12) { ctx.fillStyle = `rgba(255,255,255,${1 - k / .12})`; ctx.fillRect(0, 0, w, h); }   // flash
+    const r = Math.min(w, h) * (.08 + k * .55);
+    if (k < .5) {                                                               // fireball rings
+      [["#ffffff", .35], ["#ffe14d", .6], ["#ff7a1a", .85], ["#c4161c", 1]].reverse().forEach(([c, f]) => {
+        ctx.fillStyle = c; const rr = r * f * (1 - k);
+        for (let yy = -rr; yy <= rr; yy += px) { const half = Math.sqrt(Math.max(0, rr * rr - yy * yy)); ctx.fillRect(snap(cx - half), snap(cy + yy), snap(half * 2), px); }
+      });
+    }
+    const g = k * k * h * .5;                                                    // debris with gravity
+    for (const p of parts.list) {
+      const d = p.v * k * Math.max(w, h) * .7, x = cx + Math.cos(p.a) * d, y = cy + Math.sin(p.a) * d + g;
+      ctx.globalAlpha = Math.max(0, 1 - k * 1.1); ctx.fillStyle = p.c; ctx.fillRect(snap(x), snap(y), px * p.s, px * p.s);
+    }
+    if (k > .35) {                                                                // smoke puffs
+      ctx.globalAlpha = Math.max(0, .6 - (k - .35)); ctx.fillStyle = "#777";
+      for (let i = 0; i < 9; i++) { const a = i * .7, d = r * .7; ctx.fillRect(snap(cx + Math.cos(a) * d), snap(cy + Math.sin(a) * d - k * h * .15), px * 3, px * 2); }
+    }
+    if (k > .55) {                                                                // GAME OVER text
+      ctx.globalAlpha = Math.min(1, (k - .55) * 4) * (k > .92 ? (1 - k) / .08 : 1); ctx.fillStyle = "#fff";
+      ctx.font = `700 ${Math.round(w / 9)}px "Press Start 2P", monospace`; ctx.textAlign = "center"; ctx.fillText("K.O.!", cx, h * .2);
+    }
+    ctx.restore();
+  }
+
+  /* ---------- Touch the video: tap = tickle, hold 1 s = "no no no" + explosion ---------- */
+  function attachTouch(el, S) {
+    if (!el) return;
+    const m = C.media || {}, mk = src => { if (!src) return null; const a = new Audio(src); a.preload = "auto"; a.setAttribute("playsinline", ""); return a; };
+    const tickle = mk(m.tickle), nonono = mk(m.nonono);
+    Object.assign(el.style, { webkitTouchCallout: "none", userSelect: "none", webkitUserSelect: "none", touchAction: "manipulation", cursor: "pointer" });
+    el.addEventListener("contextmenu", e => e.preventDefault());
+    let downAt = 0, timer, held = false, primed = false, sx = 0, sy = 0, busy = false;
+    const prime = () => {                      // iPhone: unlock sounds during the touch so they can play later
+      if (primed) return; primed = true;
+      [tickle, nonono].forEach(a => { if (a) { a.muted = true; a.play().then(() => { a.pause(); a.currentTime = 0; a.muted = false; }).catch(() => { a.muted = false; }); } });
+    };
+    el.addEventListener("pointerdown", e => {
+      if (S.mode === "greeting" || busy) return;
+      prime(); downAt = performance.now(); held = false; sx = e.clientX; sy = e.clientY;
+      timer = setTimeout(() => {
+        held = true; busy = true;
+        if (nonono) { nonono.currentTime = 0; nonono.play().catch(() => {}); }
+        S.shake = .03;
+        let fired = false;
+        const go = () => { if (fired) return; fired = true; S.shake = 0; S.boom = performance.now(); setTimeout(() => busy = false, BOOM_MS); };
+        if (nonono) { nonono.onended = go; setTimeout(go, 2500); } else go();
+      }, 1000);
+    });
+    const cancel = () => clearTimeout(timer);
+    el.addEventListener("pointermove", e => { if (Math.hypot(e.clientX - sx, e.clientY - sy) > 12) cancel(); });
+    el.addEventListener("pointercancel", cancel);
+    el.addEventListener("pointerleave", cancel);
+    el.addEventListener("pointerup", () => {
+      cancel();
+      if (!held && downAt && !busy && S.mode !== "greeting" && performance.now() - downAt < 1000) {
+        if (tickle) { tickle.currentTime = 0; tickle.play().catch(() => {}); }
+        S.shake = .02; setTimeout(() => S.shake = 0, 450);
+      }
+      downAt = 0;
+    });
   }
 
   /* ---------- Glitch burst: torn slices, colour split, static lines ---------- */
@@ -196,5 +277,5 @@
   /* ---------- Hex colour to rgb ---------- */
   function rgb(hex) { const n = parseInt(hex.replace("#", ""), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
 
-  window.Card = { C, $, $$, esc, fillFields, saveContact, renderList, createSource, glow, glitch, rgb, fullName };
+  window.Card = { C, $, $$, esc, fillFields, saveContact, renderList, createSource, glow, glitch, rgb, fullName, attachTouch };
 })();

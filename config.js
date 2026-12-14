@@ -13,8 +13,8 @@ window.CARD = {
   firstName: "Blake",
   lastName:  "",                       // optional, used in the saved contact
   company:   "Bseven",
-  title:     "Universe Ponderer & App Builder",
-  tagline:   "Apps, automation and other useful mischief.",
+  title:     "I Do Computers",
+  tagline:   "I do computers… and stuff. Apps, automation and other useful mischief.",
   location:  "Canberra, ACT",
   phone:     "+61 416 248 470",        // goes in the saved contact – leave "" to remove
   showPhoneOnPage: false,              // true = also show the number on the page
@@ -82,8 +82,14 @@ window.CARD = {
     volume: 0.5,                      // 0 to 1
     bpm: 96,                          // speed
     everyBars: 4,                     // a voice snippet every N bars
-    voiceFile: "media/voice.m4a",     // your greeting audio only (works on iPhone too)
-    snippets: [[0.42, 0.98], [1.42, 2.6], [4.95, 7.5]]   // [start, end] seconds in greeting.mp4: "G'day", "I'm Blake from Bseven", "I ponder the universe…"
+    // Voice clips dropped into the music (they sound far away, with echo). start/end in seconds; 0/0 = whole file
+    voices: [
+      { file: "media/idocomputers.m4a", start: 0,    end: 0,   says: "I do computers and stuff" },
+      { file: "media/voice.m4a",        start: 0.42, end: 0.98, says: "G'day" },
+      { file: "media/voice.m4a",        start: 1.42, end: 2.6, says: "I'm Blake from Bseven" },
+      { file: "media/voice.m4a",        start: 4.95, end: 7.5, says: "I ponder the universe…" },
+      { file: "media/idocomputers.m4a", start: 0,    end: 0,   says: "I do computers and stuff" }
+    ]
   },
 
   // ---- Media (put files in the media folder with these names) ----
@@ -93,6 +99,8 @@ window.CARD = {
     headshot: "media/headshot.jpg",   // photo saved into the contact
     pointAt:  9.4,                    // second in the greeting when you point at Save Contact
     cropBottom: 0.22,                 // cut this share off the bottom of the video (0 = none, 0.2 = a fifth)
+    tickle:   "media/tickle.m4a",       // plays when someone taps you ("Ah, that tickles")
+    nonono:   "media/nonono.m4a",       // plays when someone holds on you for 1 s, then you explode
     pointFor: 2.5                     // how many seconds the button glows
   },
 
