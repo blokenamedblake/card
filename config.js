@@ -13,10 +13,12 @@ window.CARD = {
   firstName: "Blake",
   lastName:  "",                       // optional, used in the saved contact
   company:   "b.seven",
+  showCardLink: true,                 // show this card's web link in the PLAYER 1 box (tap = share / copy)
+  cardUrl:   "",                      // blank = this page's own address
   title:     "I Do Computers",
   tagline:   "I do computers… and stuff. Apps, automation and other useful mischief.",
   location:  "Canberra, ACT",
-  phone:     "+61 416 248 470",        // goes in the saved contact – leave "" to remove
+  phone:     "~MDc0IDg0MiA2MTQgMTYr",   // scrambled so bots can't read it. Change it on the admin page (it scrambles for you). "" = no phone
   showPhoneOnPage: false,              // true = also show the number on the page
   publicView: false,                   // true = always hide the phone and Save contact (the ?public=1 link does this anyway)
 
@@ -56,6 +58,11 @@ window.CARD = {
   // ---- Effects (true = on, false = off) ----
   effects: {
     loopGlitch: true,                 // glitch burst where the video loops
+    glitchAt: [0.33, 0.66],           // extra crackles, as fractions of the standing clip ([] = only at the loop)
+    glitchLen: 0.35,                  // length of each crackle in seconds
+    hologram: true,                   // see-through, glowing, flickering projector look (designs C and E)
+    holoAlpha: 0.78,                  // how solid you look (0.5 = ghostly, 1 = solid)
+    holoFlicker: 0.012,               // how often the projector dips (0 = never)
     grain: true,                      // retro-futuristic film grain + VHS wobble (designs C and E)
     demon: "media/demon.png",         // image that flickers behind you now and then ("" = off)
     demonEvery: [4, 12]               // seconds between flickers (random in this range)
