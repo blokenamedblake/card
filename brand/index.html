@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en-AU" class="b7" data-b7-time="dawn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>b.seven style guide</title>
+<link rel="icon" href="b7-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500;700&family=Nunito:wght@400;600;800&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="b7-tokens.css?v=2612141500">
+<link rel="stylesheet" href="b7-base.css?v=2612141500">
+<style>
+  /* Page layout only. Colours, fonts and motion come from b7-tokens.css. */
+  body { margin: 0; }
+  .hero { position: relative; padding: var(--b7-space-7) var(--b7-space-5) var(--b7-space-6); text-align: center; overflow: hidden; transition: background 2s; }
+  .hero .b7-wordmark { font-size: clamp(2.6rem, 10vw, 5.5rem); font-weight: 700; letter-spacing: .2em; margin: 0 -.2em 0 0; }
+  .hero p { margin: var(--b7-space-3) 0 0; color: var(--b7-cream); opacity: .85; }
+  .hero .hills { position: absolute; left: 0; right: 0; bottom: -1px; height: 60px; }
+  .hills path { transition: fill 2s; }
+  main { max-width: 1080px; margin: 0 auto; padding: var(--b7-space-6) var(--b7-space-5) var(--b7-space-7); }
+  section { margin-bottom: var(--b7-space-7); }
+  h2.b7-h1 { display: flex; align-items: baseline; gap: var(--b7-space-3); }
+  h2 .b7-pixel { color: var(--b7-accent); }
+  .grid { display: grid; gap: var(--b7-space-4); grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .grid.wide { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  .sw { border-radius: var(--b7-radius); overflow: hidden; border: 1px solid var(--b7-line); background: var(--b7-surface); box-shadow: var(--b7-shadow-cel); }
+  .sw i { display: block; height: 74px; }
+  .sw div { padding: var(--b7-space-2) var(--b7-space-3); font-size: var(--b7-text-xs); }
+  .sw b { display: block; font-size: var(--b7-text-sm); color: var(--b7-text); }
+  .sw code { font-family: var(--b7-font-mono); font-size: 1.15rem; color: var(--b7-text-soft); }
+  .sw span { color: var(--b7-text-faint); }
+  .row { display: flex; flex-wrap: wrap; gap: var(--b7-space-3); align-items: center; }
+  .times button[aria-pressed="true"] { background: var(--b7-highlight); }
+  .skybar { height: 120px; border-radius: var(--b7-radius); margin-top: var(--b7-space-4); position: relative; overflow: hidden; box-shadow: var(--b7-shadow-cel); transition: background 2s; }
+  .skybar .sun { position: absolute; left: 50%; bottom: -40px; width: 90px; height: 90px; margin-left: -45px; border-radius: 50%; background: var(--b7-sun); box-shadow: 0 0 60px 20px var(--b7-sun-glow); transition: all 2s; }
+  .type-row { display: grid; grid-template-columns: 170px 1fr; gap: var(--b7-space-4); align-items: baseline; padding: var(--b7-space-4) 0; border-bottom: 1px solid var(--b7-line); }
+  .type-row small { color: var(--b7-text-faint); font-size: var(--b7-text-xs); }
+  .ease-demo { height: 46px; border-radius: 999px; background: var(--b7-surface-2); position: relative; margin: var(--b7-space-2) 0 var(--b7-space-4); }
+  .ease-demo i { position: absolute; top: 7px; left: 8px; width: 32px; height: 32px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, var(--b7-sun), var(--b7-sun-glow)); }
+  .ease-demo.go i { animation: slide 3s var(--e) infinite alternate; }
+  @keyframes slide { to { left: calc(100% - 40px); } }
+  .bazzas { counter-reset: b; }
+  .bazzas .b7-card h3 { margin: 0 0 var(--b7-space-2); font-weight: 800; }
+  .bazzas .b7-card h3::before { counter-increment: b; content: counter(b); font-family: var(--b7-font-pixel); font-size: .6rem; color: var(--b7-ink); background: var(--b7-highlight); border-radius: 4px; padding: 3px 6px; margin-right: 8px; vertical-align: 3px; }
+  .bazzas p { margin: 0; color: var(--b7-text-soft); font-size: var(--b7-text-sm); }
+  .do, .dont { border-left: 4px solid var(--b7-good); padding-left: var(--b7-space-4); }
+  .dont { border-color: var(--b7-bad); }
+  .do h3, .dont h3 { margin: 0 0 var(--b7-space-2); }
+  .do ul, .dont ul { margin: 0; padding-left: 1.1em; color: var(--b7-text-soft); }
+  pre { background: var(--b7-ink); border: 1px solid var(--b7-line); border-radius: var(--b7-radius); padding: var(--b7-space-4); overflow: auto; font: 1.15rem/1.35 var(--b7-font-mono); color: var(--b7-screen); }
+  .mark-row img { width: 96px; height: 96px; border-radius: 20px; box-shadow: var(--b7-shadow-cel); }
+  .paper-demo { margin-top: var(--b7-space-4); }
+  footer { text-align: center; color: var(--b7-text-faint); padding-bottom: var(--b7-space-6); font-size: var(--b7-text-xs); }
+  @media (max-width: 560px) { .type-row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header class="hero b7-sky">
+  <h1 class="b7-wordmark">b.seven</h1>
+  <p>Style guide · one look for everything b.seven makes</p>
+  <svg class="hills" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+    <path style="fill:var(--b7-scene-sea)" d="M0 30 C200 0 350 10 520 30 C700 52 850 10 1000 18 C1100 22 1160 30 1200 26 V60 H0 Z"/>
+    <path style="fill:var(--b7-bg)" d="M0 48 C260 34 420 40 600 46 C800 54 1000 36 1200 44 V60 H0 Z"/>
+  </svg>
+</header>
+
+<main>
+
+<section>
+  <h2 class="b7-h1"><span class="b7-pixel">01</span> The idea</h2>
+  <p>b.seven is a slow flight at sunrise. Cel-shaded like late-80s and 90s anime, coloured with the card’s Miami blue and hot pink, a little grainy like a well-loved tape, and calm enough to breathe to. Music is always nearby.</p>
+  <p class="b7-soft">Feel words: <span class="b7-chip">calm</span> <span class="b7-chip">warm</span> <span class="b7-chip">retro</span> <span class="b7-chip">human</span> <span class="b7-chip">a little worn</span> <span class="b7-chip">playful</span> <span class="b7-chip b7-chip--hot">never loud</span></p>
+  <div class="row mark-row" style="margin-top:var(--b7-space-5)">
+    <img src="b7-mark.svg" alt="b.seven mark: a rising sun with seven rays">
+    <p class="b7-soft" style="max-width:520px;margin:0">The mark: a sun coming up with <b>seven rays</b>. Use it as the app icon, favicon and avatar. The wordmark is <b>b.seven</b> in Quicksand, wide spaced, lower case, with the dot drawn as a small sun.</p>
+  </div>
+</section>
+
+<section>
+  <h2 class="b7-h1"><span class="b7-pixel">02</span> The drift (the homepage scene)</h2>
+  <p class="b7-soft">Borrowed from SkyDrift, Blake's own game. No people, no story. Just a calm flight.</p>
+  <div class="grid wide">
+    <div class="b7-card"><h3 class="b7-h2">Paper plane</h3><p class="b7-soft" style="margin:0">Cream paper, ink edges, two soft ribbons behind. Follows the mouse or a tilt. Drifts by itself when left alone.</p></div>
+    <div class="b7-card"><h3 class="b7-h2">Floating islands</h3><p class="b7-soft" style="margin:0">Cel-shaded, ink outlines, fading into the haze. Meadows, pines, blossom, a lighthouse, a windmill, a swing.</p></div>
+    <div class="b7-card"><h3 class="b7-h2">Cel sea</h3><p class="b7-soft" style="margin:0">Flat Miami-blue water with slow rolling wave lines and glints.</p></div>
+    <div class="b7-card"><h3 class="b7-h2">Breezes and petals</h3><p class="b7-soft" style="margin:0">Dashed wind lines carrying pink petals (fireflies at night).</p></div>
+    <div class="b7-card"><h3 class="b7-h2">Sky life</h3><p class="b7-soft" style="margin:0">Puffy toon clouds, lanterns, balloons, paper cranes, a passing whale, a big glowing star.</p></div>
+    <div class="b7-card"><h3 class="b7-h2">Sound</h3><p class="b7-soft" style="margin:0">Off until tapped. A slow, warm pad with a soft echo. Never autoplay.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="b7-h1"><span class="b7-pixel">03</span> Colour: paint pots</h2>
+  <p class="b7-soft">Raw colours. Change these in <code>b7-tokens.css</code> to re-colour everything.</p>
+  <div class="grid" id="pots"></div>
+</section>
+
+<section>
+  <h2 class="b7-h1"><span class="b7-pixel">04</span> Colour: jobs</h2>
+  <p class="b7-soft">What each colour is for. Projects use these names, never the hex.</p>
+  <div class="grid" id="jobs"></div>
+</section>
+
+<section>
+  <h2 class="b7-h1"><span class="b7-pixel">05</span> Time of day</h2>
+  <p class="b7-soft">Four moods from one attribute: <code>&lt;html data-b7-time="dusk"&gt;</code>. Dawn is the default. Try them, this whole page changes.</p>
+  <div class="row times" id="times">
+    <button class="b7-btn" data-t="dawn">Dawn</button><button class="b7-btn" data-t="day">Day</button>
+    <button class="b7-btn" data-t="dusk">Dusk</button><button class="b7-btn" data-t="night">Night</button>
+  </div>
+  <div class="skybar b7-sky"><div class="sun"></div></div>
+  <div class="grid" id="scene" style="margin-top:var(--b7-space-4)"></div>
+</section>
+
+<section>
+  <h2 class="b7-h1"><span class="b7-pixel">06</span> Type</h2>
+  <div class="type-row"><div><b>Display</b><br><small>Quicksand 500/700, wide spaced · wordmark, big moments</small></div><div class="b7-wordmark" style="font-size:3rem;font-weight:700;letter-spacing:.2em">drift</div></div>
+  <div class="type-row"><div><b>Body</b><br><small>Nunito 400 / 600 / 800 · everything you read</small></div><div><span class="b7-h1" style="display:block">Headings are Nunito 800</span>Body text is Nunito 400 at 1.05rem with 1.6 line height. Short sentences. Plain words.</div></div>
+  <div class="type-row"><div><b>Pixel</b><br><small>Press Start 2P · tiny labels only</small></div><div class="b7-pixel">Player 1 · Level 99</div></div>
+  <div class="type-row"><div><b>Screen</b><br><small>VT323 · stats, code, anything on a screen</small></div><div class="b7-mono">&gt; HP 99/99 · LVL 7 · READY_</div></div>
+</section>
+
+<section>
+  <h2 class="b7-h1"><span class="b7-pixel">07</span> Pieces</h2>
+  <div class="row">
+    <a class="b7-btn" href="#">Main action</a>
+    <a class="b7-btn b7-btn--alt" href="#">Second action</a>
+    <a class="b7-btn b7-btn--ghost" href="#">Quiet action</a>
+    <span class="b7-chip">chip</span><span class="b7-chip b7-chip--hot">new</span>
+  </div>
+  <hr class="b7-rule">
+  <div class="grid wide">
+    <div class="b7-card"><h3 class="b7-h2">Card</h3><p class="b7-soft" style="margin:0">Surface colour, thin line, hard cartoon shadow. Like a cel on a light table.</p></div>
+    <div class="b7-card" data-b7-theme="paper" style="background:var(--b7-surface);color:var(--b7-text)"><h3 class="b7-h2">Paper card</h3><p style="margin:0;color:var(--b7-text-soft)">Add <code>data-b7-theme="paper"</code> to any box for the light print version.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="b7-h1"><span class="b7-pixel">08</span> Motion</h2>
+  <p class="b7-soft">Slow in, slow out. Nothing snaps, nothing flashes. Loops are long (40 s and up). Everything stops for people who ask for less motion.</p>
+  <b>--b7-ease</b> <span class="b7-soft">breathe in, breathe out. Default for everything.</span>
+  <div class="ease-demo go" style="--e:var(--b7-ease)"><i></i></div>
+  <b>--b7-ease-pop</b> <span class="b7-soft">small friendly overshoot. Taps and hovers only.</span>
+  <div class="ease-demo go" style="--e:var(--b7-ease-pop)"><i></i></div>
+</section>
+
+<section>
+  <h2 class="b7-h1"><span class="b7-pixel">09</span> Wear</h2>
+  <p class="b7-soft">The charm layer: film grain, soft vignette, warm fade, an odd fold line, a speck of dust. Worn like a favourite tape, never broken. One line: <code>&lt;div class="b7-wear"&gt;&lt;/div&gt;</code>. Strength is <code>--b7-grain</code>.</p>
+  <button class="b7-btn b7-btn--ghost" id="wearBtn">Turn grain off</button>
+</section>
+
+<section>
+  <h2 class="b7-h1"><span class="b7-pixel">10</span> Do and don't</h2>
+  <div class="grid wide">
+    <div class="do"><h3>Do</h3><ul><li>Use the job names (<code>--b7-accent</code>), not hex.</li><li>Keep one pink thing per screen as the hero.</li><li>Leave space. Let the sky breathe.</li><li>Hint at music, nature and chilling. Don't spell it out.</li></ul></div>
+    <div class="dont"><h3>Don't</h3><ul><li>Hard-code colours in a project.</li><li>Use neon on neon, or pink text on blue.</li><li>Use fast flashes, shakes or autoplay sound.</li><li>Make the wear look broken (heavy glitch, torn edges).</li></ul></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="b7-h1"><span class="b7-pixel">11</span> Use it in a project</h2>
+<pre>&lt;link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500;700&amp;family=Nunito:wght@400;600;800&amp;family=Press+Start+2P&amp;family=VT323&amp;display=swap" rel="stylesheet"&gt;
+&lt;link rel="stylesheet" href="https://blokenamedblake.github.io/card/brand/b7-tokens.css"&gt;
+&lt;link rel="stylesheet" href="https://blokenamedblake.github.io/card/brand/b7-base.css"&gt;
+
+&lt;html class="b7" data-b7-time="dawn"&gt; ... &lt;div class="b7-wear"&gt;&lt;/div&gt;</pre>
+  <p class="b7-soft">Python or Android: <code>python brand/b7_tokens.py --json</code> or <code>--android</code>. Full guide: <a href="STYLE-GUIDE.md">STYLE-GUIDE.md</a>. See it all working: <a href="https://blokenamedblake.github.io/">the homepage</a>.</p>
+</section>
+
+</main>
+<footer>b.seven · made slowly</footer>
+<div class="b7-wear"></div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var cs = function () { return getComputedStyle(root); };
+  function hex(v) { return v.trim(); }
+  function swatches(id, list) {
+    var box = document.getElementById(id); box.innerHTML = "";
+    list.forEach(function (it) {
+      var v = hex(cs().getPropertyValue("--" + it[0]));
+      var d = document.createElement("div"); d.className = "sw";
+      d.innerHTML = '<i style="background:var(--' + it[0] + ')"></i><div><b>' + it[1] + '</b><code>--' + it[0] + '</code><br><span>' + v + '</span></div>';
+      box.appendChild(d);
+    });
+  }
+  var pots = [["b7-ink","Ink"],["b7-night","Night"],["b7-dusk","Dusk"],["b7-pink","Pink"],["b7-coral","Coral"],["b7-amber","Amber"],["b7-gold","Gold"],["b7-cream","Cream"],["b7-blue","Miami blue"],["b7-mint","Mint"],["b7-teal","Teal"],["b7-moss","Moss"],["b7-silver","Silver"]];
+  var jobs = [["b7-bg","Background"],["b7-surface","Surface"],["b7-surface-2","Raised surface"],["b7-text","Text"],["b7-text-soft","Soft text"],["b7-text-faint","Faint text"],["b7-accent","Accent"],["b7-accent-2","Accent 2"],["b7-highlight","Highlight"],["b7-glow","Glow"],["b7-screen","Screen"],["b7-good","Good"],["b7-warn","Warn"],["b7-bad","Bad"]];
+  var scene = [["b7-scene-top","Sky top"],["b7-scene-hor","Horizon / haze"],["b7-scene-sea","Sea"],["b7-scene-crest","Wave lines, trails"],["b7-scene-light","Sunlight"],["b7-scene-cloud","Clouds"],["b7-scene-petal","Petals"],["b7-sun","Sun (UI)"]];
+  function draw() { swatches("pots", pots); swatches("jobs", jobs); swatches("scene", scene); }
+  draw();
+  var btns = document.querySelectorAll("#times button");
+  function mark() { btns.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.t === root.dataset.b7Time); }); }
+  btns.forEach(function (b) { b.addEventListener("click", function () { root.dataset.b7Time = b.dataset.t; mark(); setTimeout(draw, 50); }); });
+  mark();
+  var wear = document.querySelector(".b7-wear"), wb = document.getElementById("wearBtn");
+  wb.addEventListener("click", function () { var off = wear.hidden = !wear.hidden; wb.textContent = off ? "Turn grain on" : "Turn grain off"; });
+})();
+</script>
+</body>
+</html>
