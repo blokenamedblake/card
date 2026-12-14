@@ -20,6 +20,7 @@ window.CARD = {
   location:  "Canberra, ACT",
   phone:     "~MDc0IDg0MiA2MTQgMTYr",   // scrambled so bots can't read it. Change it on the admin page (it scrambles for you). "" = no phone
   showPhoneOnPage: false,              // true = also show the number on the page
+  publicView: false,                   // true = always hide the phone and Save contact (the ?public=1 link does this anyway)
 
   // ---- Section headings ("" = use the design's own heading) ----
   headings: {
