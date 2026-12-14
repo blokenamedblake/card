@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Card admin</title>
+<script src="config.js"></script>
+<style>
+  :root { --bg:#0B0B0F; --blue:#2FB4D6; --pink:#F0508C; --silver:#C0C4CC; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: #fff; font: 16px/1.4 system-ui, sans-serif; }
+  header { position: sticky; top: 0; z-index: 5; background: rgba(11,11,15,.95); border-bottom: 1px solid #222; padding: 10px 14px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  header h1 { font-size: 18px; margin: 0 auto 0 0; }
+  main { max-width: 720px; margin: 0 auto; padding: 14px; }
+  .help { color: var(--silver); font-size: 13px; }
+  .steps { background: #14141a; border: 1px solid #2a2a33; border-radius: 12px; padding: 12px 14px; margin-bottom: 16px; }
+  .steps ol { margin: 6px 0 0; padding-left: 20px; }
+  fieldset { border: 1px solid #2a2a33; border-radius: 12px; margin: 0 0 14px; padding: 10px 12px 12px; }
+  legend { color: var(--blue); font-weight: 700; padding: 0 6px; text-transform: capitalize; }
+  label.f { display: block; margin: 8px 0; }
+  label.f > span { display: block; font-size: 13px; color: var(--silver); margin-bottom: 3px; }
+  input[type=text], input[type=number], textarea, select { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #333; background: #16161c; color: #fff; font: inherit; }
+  textarea { min-height: 64px; resize: vertical; }
+  input[type=checkbox] { width: 22px; height: 22px; vertical-align: middle; accent-color: var(--pink); }
+  .item { border: 1px dashed #333; border-radius: 10px; padding: 8px 10px; margin: 8px 0; position: relative; }
+  .item .tools { display: flex; gap: 6px; justify-content: flex-end; }
+  button { padding: 9px 14px; border-radius: 999px; border: 1px solid #444; background: #1c1c24; color: #fff; font: 600 14px system-ui; cursor: pointer; }
+  button.main { background: var(--pink); color: #0B0B0F; border: 0; }
+  button.blue { background: var(--blue); color: #0B0B0F; border: 0; }
+  button.small { padding: 5px 10px; font-size: 12px; }
+  button.del { border-color: #a33; color: #f88; }
+  .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--blue); color: #000; padding: 12px 16px; border-radius: 12px; font-weight: 700; display: none; z-index: 9; max-width: 92vw; }
+</style>
+</head>
+<body>
+<header>
+  <h1>✦ Card admin</h1>
+  <button id="preview" class="blue">👁 Preview</button>
+  <button id="publish" class="main">⬆ Publish</button>
+  <button id="download">⬇ Download</button>
+</header>
+<main>
+  <div class="steps">
+    <b>How to publish (1 minute)</b>
+    <ol>
+      <li>Edit below. Tap <b>Preview</b> to check it.</li>
+      <li>Tap <b>Publish</b>. Your new settings are copied, and GitHub opens.</li>
+      <li>On GitHub: tap in the code, <b>Select all</b>, <b>Paste</b>.</li>
+      <li>Tap <b>Commit changes</b> → <b>Commit changes</b>.</li>
+      <li>Wait about 1 minute. Open your card.</li>
+    </ol>
+    <p class="help">NOTE: Only you can publish (GitHub asks you to sign in). Your draft is kept on this device until you publish.<br>
+    CAUTION: Everything here is public. No home address, ID numbers or passwords.</p>
+    <button id="reset" class="small del">Discard draft (reload live settings)</button>
+  </div>
+  <div id="form"></div>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  const REPO_EDIT = "https://github.com/blokenamedblake/card/edit/main/config.js";
+  const HELP = {
+    design: "Which design the card opens", firstName: "First name", lastName: "Last name (saved in the contact only)",
+    title: "Job title", tagline: "One-line about you", location: "Town / region (no street address)",
+    phone: "Phone (saved in the contact file)", showPhoneOnPage: "Also show phone on the page",
+    headings: "Section headings (blank = design's own)", emails: "Email addresses", links: "Link buttons (e.g. Google Play)",
+    thingsIDo: "Things I do", projects: "Your projects (fly-bys + secret level)", eggs: "Easter eggs", music: "Background music",
+    effects: "Video effects", media: "Video files and timing", hologram: "Hologram (design A)", hologramD: "Hologram (design D)",
+    level: "Level 1–99 (Arcade designs)", flyby: '"plane" or an emoji that flies across', url: "Link (https://…)",
+    pointAt: "Second in greeting when you point at Save Contact", cropBottom: "Cut off the bottom of the video (0–0.4)",
+    secretsPlace: '"things", "list" or "corner"', gesture: "Middle_Finger, Victory, Thumb_Up, Open_Palm, Pointing_Up, ILoveYou",
+    reward: '"hearts" or "projects"', keyThreshold: "Raise if the wall shows as dots"
+  };
+  const DESIGNS = { a: "A · Projector (mint)", b: "B · Foil", c: "C · Arcade (green)", d: "D · Projector (your colours)", e: "E · Arcade (your colours)" };
+
+  let data = JSON.parse(localStorage.getItem("cardDraft") || "null") || structuredClone(window.CARD);
+  const save = () => localStorage.setItem("cardDraft", JSON.stringify(data));
+  const toast = (t, ms = 3500) => { const e = document.getElementById("toast"); e.textContent = t; e.style.display = "block"; clearTimeout(toast.t); toast.t = setTimeout(() => e.style.display = "none", ms); };
+  const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); kids.forEach(k => k && e.append(k)); return e; };
+  const blankLike = v => Array.isArray(v) ? [] : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, blankLike(x)])) : typeof v === "number" ? 0 : typeof v === "boolean" ? false : "";
+
+  function field(obj, key, label) {
+    const v = obj[key], wrap = el("label", { className: "f" }, el("span", { textContent: (label || key) + (HELP[key] && label !== HELP[key] ? " · " + HELP[key] : "") }));
+    let input;
+    if (key === "design") {
+      input = el("select"); Object.entries(DESIGNS).forEach(([k, t]) => input.append(el("option", { value: k, textContent: t, selected: v === k })));
+      input.onchange = () => { obj[key] = input.value; save(); };
+    } else if (typeof v === "boolean") {
+      input = el("input", { type: "checkbox", checked: v }); input.onchange = () => { obj[key] = input.checked; save(); };
+    } else if (typeof v === "number") {
+      input = el("input", { type: "number", value: v, step: "any" }); input.oninput = () => { obj[key] = parseFloat(input.value) || 0; save(); };
+    } else if (Array.isArray(v) && !v.some(x => x && typeof x === "object" && !Array.isArray(x))) {
+      input = el("input", { type: "text", value: JSON.stringify(v) });   // e.g. [4, 12] or [[0.4, 1.0], …]
+      input.onchange = () => { try { obj[key] = JSON.parse(input.value); save(); input.style.borderColor = ""; } catch { input.style.borderColor = "#f55"; toast("That list isn't valid. Keep the [ ] and commas."); } };
+    } else {
+      const long = String(v ?? "").length > 50 || key === "text";
+      input = el(long ? "textarea" : "input", { value: v ?? "" }); if (!long) input.type = "text";
+      input.oninput = () => { obj[key] = input.value; save(); };
+    }
+    wrap.append(input); return wrap;
+  }
+
+  function group(obj, key) {
+    const v = obj[key], fs = el("fieldset", {}, el("legend", { textContent: HELP[key] || key }));
+    if (Array.isArray(v)) {
+      const list = el("div");
+      const draw = () => {
+        list.innerHTML = "";
+        v.forEach((item, i) => {
+          const box = el("div", { className: "item" });
+          Object.keys(item).forEach(k => box.append(field(item, k)));
+          const up = el("button", { className: "small", textContent: "↑", onclick: () => { if (i) { [v[i - 1], v[i]] = [v[i], v[i - 1]]; save(); draw(); } } });
+          const dn = el("button", { className: "small", textContent: "↓", onclick: () => { if (i < v.length - 1) { [v[i + 1], v[i]] = [v[i], v[i + 1]]; save(); draw(); } } });
+          const del = el("button", { className: "small del", textContent: "Delete", onclick: () => { if (confirmDel(item)) { v.splice(i, 1); save(); draw(); } } });
+          box.append(el("div", { className: "tools" }, up, dn, del)); list.append(box);
+        });
+      };
+      const tpl = v[0] ? blankLike(v[0]) : {};
+      const add = el("button", { className: "small", textContent: "＋ Add", onclick: () => { v.push(structuredClone(tpl)); save(); draw(); } });
+      draw(); fs.append(list, add);
+    } else {
+      Object.keys(v).forEach(k => fs.append(v[k] && typeof v[k] === "object" && !Array.isArray(v[k]) ? group(v, k) :
+        Array.isArray(v[k]) && v[k].some(x => x && typeof x === "object" && !Array.isArray(x)) ? group(v, k) : field(v, k)));
+    }
+    return fs;
+  }
+  function confirmDel(item) { const name = item.title || item.name || item.label || item.address || "this item"; return window.confirm(`Delete "${name}"?`); }
+
+  function render() {
+    const f = document.getElementById("form"); f.innerHTML = "";
+    const basics = el("fieldset", {}, el("legend", { textContent: "Basics" }));
+    Object.keys(data).forEach(k => {
+      const v = data[k];
+      if (v && typeof v === "object") f.append(group(data, k)); else basics.append(field(data, k, HELP[k] || k));
+    });
+    f.prepend(basics);
+  }
+
+  function configText() {
+    return `/* =====================================================================
+   BSEVEN CARD SETTINGS – made with admin.html (open /card/admin.html to edit)
+   NOTE: Keep the quotes "" and commas , exactly where they are.
+   ===================================================================== */
+window.CARD = ${JSON.stringify(data, null, 2)};
+`;
+  }
+  document.getElementById("publish").onclick = async () => {
+    try { await navigator.clipboard.writeText(configText()); toast("Copied ✓  On GitHub: Select all → Paste → Commit changes", 6000); }
+    catch { toast("Couldn't copy automatically. Use Download, then upload config.js on GitHub.", 6000); }
+    window.open(REPO_EDIT, "_blank");
+  };
+  document.getElementById("download").onclick = () => {
+    const a = el("a", { href: URL.createObjectURL(new Blob([configText()], { type: "text/javascript" })), download: "config.js" }); a.click();
+  };
+  document.getElementById("preview").onclick = () => { save(); window.open(`./?preview=1`, "_blank"); };
+  document.getElementById("reset").onclick = () => { if (confirm("Throw away your unpublished changes?")) { localStorage.removeItem("cardDraft"); data = structuredClone(window.CARD); render(); toast("Live settings reloaded"); } };
+  render();
+})();
+</script>
+</body>
+</html>

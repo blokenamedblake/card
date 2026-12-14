@@ -1,5 +1,9 @@
 # Edit your card
 
+**Easiest: open `https://blokenamedblake.github.io/card/admin.html` on your phone or PC.** Edit, Preview, Publish (it walks you through it).
+
+The manual way is below.
+
 **All words, emails, links and the chosen design are in one file: `config.js`.**
 
 ## Change something (2 min, any device)

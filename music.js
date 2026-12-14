@@ -25,7 +25,7 @@
     delay = ac.createDelay(1); delay.delayTime.value = 60 / M.bpm * .75;
     const fb = ac.createGain(); fb.gain.value = .3; delay.connect(fb); fb.connect(delay); delay.connect(bus);
     // Voice: pull the audio out of the greeting video
-    fetch(C.media.greeting).then(r => r.arrayBuffer()).then(a => ac.decodeAudioData(a)).then(buf => voiceBuf = buf).catch(() => {});
+    fetch(M.voiceFile || C.media.greeting).then(r => r.arrayBuffer()).then(a => ac.decodeAudioData(a)).then(buf => voiceBuf = buf).catch(() => {});
   }
   function env(g, t, a, peak, d) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d); }
   function osc(type, f, t, dur, peak, dest, cutoff) {
