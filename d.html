@@ -176,6 +176,7 @@
       ctx.fillRect(p.x * W, p.y * H, p.s * 2, p.s * 2);
     }
     ctx.globalCompositeOperation = "source-over";
+    Card.glitch(ctx, W, H, src.glitch());
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);

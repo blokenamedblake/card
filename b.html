@@ -131,6 +131,7 @@
       g.addColorStop(0, "#ff60c0"); g.addColorStop(.5, "#60e0ff"); g.addColorStop(1, "#b070ff");
       pc.fillStyle = g; pc.fillRect(0, 0, 360, 360); pc.globalCompositeOperation = "source-over";
     }
+    Card.glitch(pc, 360, 360, src.glitch());
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);

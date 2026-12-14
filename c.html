@@ -30,7 +30,7 @@
   .bezel { margin: 14px 0 12px; padding: 14px; border-radius: 22px; background: linear-gradient(145deg, #2a2a2a, #0d0d0d); box-shadow: 0 0 0 2px #333, 0 18px 40px -10px rgba(57,255,122,.25); }
   .screen { position: relative; aspect-ratio: 3/4; border-radius: 18px / 24px; overflow: hidden; background: #020a04;
     box-shadow: inset 0 0 40px rgba(0,0,0,.9), inset 0 0 6px rgba(57,255,122,.4); }
-  #crt { width: 100%; height: 100%; image-rendering: pixelated; display: block; filter: blur(.4px) brightness(1.15); }
+  #crt { width: 100%; height: 100%; display: block; filter: brightness(1.2) contrast(1.1); }
   .screen .ov { position: absolute; left: 10px; right: 10px; display: flex; justify-content: space-between; font-size: 9px; }
   .ov.t { top: 10px; } .ov.b { bottom: 10px; }
   .rec { animation: blink 1s steps(1) infinite; }
@@ -67,7 +67,7 @@
   <main>
     <div class="hdr px"><span>1UP</span><span>HI-SCORE 999999</span></div>
     <div class="bezel"><div class="screen">
-      <canvas id="crt" width="96" height="128"></canvas>
+      <canvas id="crt" width="300" height="400"></canvas>
       <div class="ov t px"><span class="rec">● LIVE</span><span id="ch">CH 07</span></div>
       <div class="ov b px"><span id="st">STANDBY</span><span id="tc">00:00</span></div>
     </div></div>
@@ -130,24 +130,21 @@
     else { hear.textContent = "COMING SOON"; setTimeout(() => hear.innerHTML = '<span class="ic">▶</span> INSERT COIN', 2000); }
   };
 
-  /* ---- CRT renderer: video -> 4-shade green pixels ---- */
+  /* ---- CRT renderer: smooth video, tinted to the phosphor colour ---- */
+  const TINT = ["#39ff7a"];                            // one colour, or two for a top-to-bottom blend
   const crt = $("#crt"), cc = crt.getContext("2d");
   const CW = crt.width, CH = crt.height;
-  const off = document.createElement("canvas"); off.width = CW; off.height = Math.round(CW * 4 / 3);   // torso-up video fills the 3:4 screen
-  const oc = off.getContext("2d", { willReadFrequently: true });
-  const pal = [[2, 10, 4], [15, 90, 42], [40, 190, 95], [170, 255, 200]];
+  let tint = TINT[0];
+  if (TINT.length > 1) { tint = cc.createLinearGradient(0, 0, 0, CH); TINT.forEach((c, i) => tint.addColorStop(i / (TINT.length - 1), c)); }
   const t0 = performance.now();
   function frame(ms) {
-    oc.fillStyle = "#000"; oc.fillRect(0, 0, off.width, off.height);
-    const r = src.draw(oc, off.width, off.height, ms / 1000);
-    const sy = Math.max(0, r.y);
-    const im = oc.getImageData(0, sy, CW, CH), d = im.data;
-    for (let i = 0; i < d.length; i += 4) {
-      const l = (d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11) / 255;
-      const q = pal[Math.min(3, Math.floor(l * 4 + ((i >> 2) % 2) * .25))];   // little dither
-      d[i] = q[0]; d[i + 1] = q[1]; d[i + 2] = q[2];
-    }
-    cc.putImageData(im, 0, 0);
+    cc.globalCompositeOperation = "source-over";
+    cc.fillStyle = "#000"; cc.fillRect(0, 0, CW, CH);
+    src.draw(cc, CW, CH, ms / 1000);
+    cc.globalCompositeOperation = "color";            // keep the picture's light and dark, swap in the tint
+    cc.fillStyle = tint; cc.fillRect(0, 0, CW, CH);
+    cc.globalCompositeOperation = "source-over";
+    Card.glitch(cc, CW, CH, src.glitch());
     const s = Math.floor((ms - t0) / 1000);
     $("#tc").textContent = `${String(Math.floor(s / 60) % 100).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
     st.textContent = src.mode === "greeting" ? "AUDIO ON" : src.mode === "standing" ? "STANDBY" : "NO SIGNAL";

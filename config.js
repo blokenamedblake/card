@@ -6,7 +6,7 @@
    ===================================================================== */
 window.CARD = {
 
-  // Which design the NFC link opens: "a" (Projector), "b" (Foil), "c" (Arcade), "d" (Blake: Miami colours)
+  // Which design the NFC link opens: "a" (Projector), "b" (Foil), "c" (Arcade), "d" (Projector, your colours), "e" (Arcade, your colours)
   design: "d",
 
   // ---- Who you are ----
@@ -42,6 +42,11 @@ window.CARD = {
     { icon: "🌱", title: "Indoor hydro",           text: "Growing food under lights, in coco coir.",                  level: 64 },
     { icon: "🏠", title: "Home lab tinkerer",      text: "The network is fine. Mostly.",                              level: 77 }
   ],
+
+  // ---- Effects (true = on, false = off) ----
+  effects: {
+    loopGlitch: true                  // glitch burst where the video loops
+  },
 
   // ---- Media (put files in the media folder with these names) ----
   media: {
