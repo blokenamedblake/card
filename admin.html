@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Card admin</title>
-<script src="config.js?v=2612140240"></script>
+<script src="config.js?v=2612140349"></script>
+<script>document.write('<script src="content.js?t=' + Date.now() + '"><\/script>')</script>
+<script src="load.js?v=2612140349"></script>
 <style>
   :root { --bg:#0B0B0F; --blue:#2FB4D6; --pink:#F0508C; --silver:#C0C4CC; }
   * { box-sizing: border-box; }
@@ -39,20 +41,22 @@
   <button id="preview" class="blue">👁 Preview</button>
   <button id="publish" class="main">⬆ Publish</button>
   <button id="download">⬇ Download</button>
+  <button id="connect">⚙ GitHub</button>
 </header>
 <main>
+  <div class="steps" id="draftBar" style="display:none;border-color:var(--pink)">
+    <b>⚠ This device has unpublished changes</b> <span class="help" id="draftWhen"></span>
+    <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button id="useDraft" class="main small">Continue my draft</button><button id="dropDraft" class="small del">Discard it</button></div>
+  </div>
   <div class="steps">
-    <b>How to publish (1 minute)</b>
+    <b>How it works</b>
     <ol>
-      <li>Edit below. Tap <b>Preview</b> to check it.</li>
-      <li>Tap <b>Publish</b>. Your new settings are copied, and GitHub opens.</li>
-      <li>On GitHub: tap in the code, <b>Select all</b>, <b>Paste</b>.</li>
-      <li>Tap <b>Commit changes</b> → <b>Commit changes</b>.</li>
-      <li>Wait about 1 minute. Open your card.</li>
+      <li>The form shows what is <b>live now</b>. Edit it.</li>
+      <li>Tap <b>Preview</b> to check. Tap <b>Publish</b> to go live (about 1 minute).</li>
     </ol>
-    <p class="help">NOTE: Only you can publish (GitHub asks you to sign in). Your draft is kept on this device until you publish.<br>
+    <p class="help" id="pubMode"></p>
+    <p class="help">NOTE: Your words live in <code>content.js</code>. Code updates never overwrite it.<br>
     CAUTION: Everything here is public. No home address, ID numbers or passwords.</p>
-    <button id="reset" class="small del">Discard draft (reload live settings)</button>
   </div>
   <div id="form"></div>
 </main>
@@ -60,7 +64,7 @@
 
 <script>
 (() => {
-  const REPO_EDIT = "https://github.com/blokenamedblake/card/edit/main/config.js";
+  const REPO_EDIT = "https://github.com/blokenamedblake/card/edit/main/content.js";
   const HELP = {
     design: "Which design the card opens", firstName: "First name", lastName: "Last name (saved in the contact only)",
     title: "Job title", tagline: "One-line about you", location: "Town / region (no street address)",
@@ -75,8 +79,19 @@
   };
   const DESIGNS = { a: "A · Projector (mint)", b: "B · Foil", c: "C · Arcade (green)", d: "D · Projector (your colours)", e: "E · Arcade (your colours)" };
 
-  let data = JSON.parse(localStorage.getItem("cardDraft") || "null") || structuredClone(window.CARD);
-  const save = () => localStorage.setItem("cardDraft", JSON.stringify(data));
+  const REPO_API = "https://api.github.com/repos/blokenamedblake/card/contents/content.js";
+  const DEFAULTS = window.CARD_DEFAULTS || {}, LIVE = structuredClone(window.CARD);
+  let data = structuredClone(LIVE), editing = false;
+  const save = () => { editing = true; localStorage.setItem("cardDraft", JSON.stringify(data)); localStorage.setItem("cardDraftAt", new Date().toLocaleString("en-AU")); };
+  const isObj = v => v && typeof v === "object" && !Array.isArray(v);
+  function diff(def, cur) {            // only what differs from the defaults goes into content.js
+    const o = {};
+    for (const k in cur) {
+      if (isObj(cur[k]) && isObj(def[k])) { const d = diff(def[k], cur[k]); if (Object.keys(d).length) o[k] = d; }
+      else if (JSON.stringify(cur[k]) !== JSON.stringify(def[k])) o[k] = cur[k];
+    }
+    return o;
+  }
   const toast = (t, ms = 3500) => { const e = document.getElementById("toast"); e.textContent = t; e.style.display = "block"; clearTimeout(toast.t); toast.t = setTimeout(() => e.style.display = "none", ms); };
   const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); kids.forEach(k => k && e.append(k)); return e; };
   const blankLike = v => Array.isArray(v) ? [] : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, blankLike(x)])) : typeof v === "number" ? 0 : typeof v === "boolean" ? false : "";
@@ -138,24 +153,84 @@
     f.prepend(basics);
   }
 
-  function configText() {
+  function contentText() {
     return `/* =====================================================================
-   BSEVEN CARD SETTINGS – made with admin.html (open /card/admin.html to edit)
-   NOTE: Keep the quotes "" and commas , exactly where they are.
+   BLAKE'S CONTENT – written by the admin page (/card/admin.html).
+   Only YOUR changes live here. They override the defaults in config.js.
+   Code updates NEVER overwrite this file.
    ===================================================================== */
-window.CARD = ${JSON.stringify(data, null, 2)};
+window.CARD_CONTENT = ${JSON.stringify(diff(DEFAULTS, data), null, 2)};
 `;
   }
+  const token = () => localStorage.getItem("ghToken") || "";
+  const b64 = t => btoa(unescape(encodeURIComponent(t)));
+  function showMode() {
+    document.getElementById("pubMode").innerHTML = token()
+      ? "✓ One-tap Publish is on (GitHub connected on this device)."
+      : "Publish opens GitHub for a paste. Tap <b>⚙ GitHub</b> once to make Publish one-tap.";
+  }
+  async function publishApi() {
+    const h = { Authorization: `Bearer ${token()}`, Accept: "application/vnd.github+json" };
+    const cur = await fetch(REPO_API + "?ref=main", { headers: h, cache: "no-store" });
+    if (cur.status === 401 || cur.status === 403) throw new Error("GitHub said no. Reconnect with ⚙ GitHub (the key may have expired).");
+    const sha = cur.ok ? (await cur.json()).sha : undefined;
+    const res = await fetch(REPO_API, { method: "PUT", headers: h, body: JSON.stringify({ message: "Update card content (admin page)", content: b64(contentText()), sha, branch: "main" }) });
+    if (!res.ok) throw new Error(`Publish failed (${res.status}). Nothing changed. Try again or use Download.`);
+  }
   document.getElementById("publish").onclick = async () => {
-    try { await navigator.clipboard.writeText(configText()); toast("Copied ✓  On GitHub: Select all → Paste → Commit changes", 6000); }
-    catch { toast("Couldn't copy automatically. Use Download, then upload config.js on GitHub.", 6000); }
+    if (token()) {
+      toast("Publishing…", 20000);
+      try { await publishApi(); localStorage.removeItem("cardDraft"); editing = false; toast("Published ✓ Live in about 1 minute.", 6000); }
+      catch (e) { toast(e.message, 8000); }
+      return;
+    }
+    try { await navigator.clipboard.writeText(contentText()); toast("Copied ✓  On GitHub: Select all → Paste → Commit changes", 7000); }
+    catch { toast("Couldn't copy automatically. Use Download, then upload content.js on GitHub.", 7000); }
     window.open(REPO_EDIT, "_blank");
   };
   document.getElementById("download").onclick = () => {
-    const a = el("a", { href: URL.createObjectURL(new Blob([configText()], { type: "text/javascript" })), download: "config.js" }); a.click();
+    const a = el("a", { href: URL.createObjectURL(new Blob([contentText()], { type: "text/javascript" })), download: "content.js" }); a.click();
   };
   document.getElementById("preview").onclick = () => { save(); window.open(`./?preview=1`, "_blank"); };
-  document.getElementById("reset").onclick = () => { if (confirm("Throw away your unpublished changes?")) { localStorage.removeItem("cardDraft"); data = structuredClone(window.CARD); render(); toast("Live settings reloaded"); } };
+
+  // Unpublished draft on this device?
+  const draft = localStorage.getItem("cardDraft");
+  if (draft && draft !== JSON.stringify(LIVE)) {
+    document.getElementById("draftBar").style.display = "block";
+    document.getElementById("draftWhen").textContent = localStorage.getItem("cardDraftAt") ? `(saved ${localStorage.getItem("cardDraftAt")})` : "";
+    document.getElementById("useDraft").onclick = () => { data = window.cardMerge(DEFAULTS, JSON.parse(draft)); render(); document.getElementById("draftBar").style.display = "none"; toast("Draft loaded. Publish when ready."); };
+    document.getElementById("dropDraft").onclick = () => { if (confirm("Throw away the unpublished changes on this device?")) { localStorage.removeItem("cardDraft"); document.getElementById("draftBar").style.display = "none"; } };
+  }
+
+  // Connect GitHub (one time per device)
+  document.getElementById("connect").onclick = () => {
+    const m = el("div", { className: "steps" });
+    Object.assign(m.style, { position: "fixed", inset: "60px 10px auto", zIndex: 20, maxWidth: "640px", margin: "0 auto", maxHeight: "80vh", overflow: "auto" });
+    m.innerHTML = `<b>Make Publish one-tap (one time, about 3 min)</b>
+      <ol>
+        <li>Open <a style="color:var(--blue)" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → new fine-grained token</a>.</li>
+        <li>Token name: <b>Card admin</b>. Expiration: <b>1 year</b>.</li>
+        <li>Repository access: <b>Only select repositories</b> → <b>card</b>.</li>
+        <li>Permissions → Repository → <b>Contents</b>: <b>Read and write</b>. Nothing else.</li>
+        <li>Tap <b>Generate token</b>. Copy it. Paste it below. Tap Save.</li>
+      </ol>
+      <p class="help">WARNING: The token is saved only on this device. It can change only your card repo. Never send it to anyone.</p>
+      <input type="text" id="tok" placeholder="github_pat_…" autocomplete="off" style="margin:6px 0">
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="main small" id="tokSave">Save</button><button class="small" id="tokTest">Test</button><button class="small del" id="tokDel">Forget token</button><button class="small" id="tokClose">Close</button></div>`;
+    document.body.append(m);
+    const close = () => { m.remove(); showMode(); };
+    m.querySelector("#tokSave").onclick = () => { const v = m.querySelector("#tok").value.trim(); if (!v) return toast("Paste the token first"); localStorage.setItem("ghToken", v); toast("Saved ✓ Publish is now one-tap."); close(); };
+    m.querySelector("#tokDel").onclick = () => { localStorage.removeItem("ghToken"); toast("Token forgotten on this device"); close(); };
+    m.querySelector("#tokClose").onclick = close;
+    m.querySelector("#tokTest").onclick = async () => {
+      const v = m.querySelector("#tok").value.trim() || token();
+      const r = await fetch("https://api.github.com/repos/blokenamedblake/card", { headers: { Authorization: `Bearer ${v}` } });
+      const j = r.ok ? await r.json() : null;
+      toast(j && j.permissions && j.permissions.push ? "✓ Token works and can publish" : `✗ Token can't publish (${r.status})`, 5000);
+    };
+  };
+  addEventListener("beforeunload", e => { if (editing) { e.preventDefault(); e.returnValue = ""; } });
+  showMode();
   render();
 })();
 </script>
