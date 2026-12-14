@@ -133,7 +133,7 @@
   /* ---- CRT renderer: video -> 4-shade green pixels ---- */
   const crt = $("#crt"), cc = crt.getContext("2d");
   const CW = crt.width, CH = crt.height;
-  const off = document.createElement("canvas"); off.width = CW; off.height = Math.round(CW * 16 / 9);
+  const off = document.createElement("canvas"); off.width = CW; off.height = Math.round(CW * 4 / 3);   // torso-up video fills the 3:4 screen
   const oc = off.getContext("2d", { willReadFrequently: true });
   const pal = [[2, 10, 4], [15, 90, 42], [40, 190, 95], [170, 255, 200]];
   const t0 = performance.now();

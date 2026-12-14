@@ -46,7 +46,7 @@ window.CARD = {
     standing: "media/standing.mp4",   // 10 s silent loop of you
     greeting: "media/greeting.mp4",   // you saying hello, with sound
     headshot: "media/headshot.jpg",   // photo saved into the contact
-    pointAt:  6.5,                    // second in the greeting when you point at Save Contact
+    pointAt:  9.8,                    // second in the greeting when you point at Save Contact
     pointFor: 2.5                     // how many seconds the button glows
   },
 
