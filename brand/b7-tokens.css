@@ -85,7 +85,7 @@
   --b7-font-pixel:   "Press Start 2P", monospace;                 /* tiny labels (1UP, HI-SCORE) */
   --b7-font-mono:    "VT323", ui-monospace, monospace;            /* screens, code */
   --b7-font-read:    "Nunito", system-ui, "Segoe UI", sans-serif;/* long documents only (guides, forms) */
-  --b7-fonts-url:    "https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Press+Start+2P&family=VT323&display=swap";
+  --b7-fonts-url:    "https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Quicksand:wght@500;700&family=Press+Start+2P&family=VT323&display=swap";
 
   --b7-text-xs:  .78rem;
   --b7-text-sm:  .9rem;
@@ -105,6 +105,11 @@
   --b7-glow-blue: 0 0 6px rgba(47, 180, 214, .6);             /* card body text glow */
   --b7-glow-pink: 0 0 6px rgba(240, 80, 140, .6);
   --b7-name: 0 0 10px var(--b7-blue), 3px 3px 0 var(--b7-pink); /* the card's name style */
+  --b7-hud:  var(--b7-pink);   /* small game labels (1UP, HI-SCORE) */
+  --b7-ui:   var(--b7-blue);   /* outlined buttons, footers */
+  --b7-ui-glow: 0 0 14px rgba(47, 180, 214, .5);
+  --b7-bezel: linear-gradient(145deg, var(--b7-bezel-1), var(--b7-bezel-2));
+  --b7-scanlines: .22;         /* CRT line strength, 0 = off */
   --b7-shadow-soft: 0 18px 40px -14px rgba(0, 0, 0, .7);
   --b7-shadow-glow: 0 0 24px -4px var(--b7-glow);
   --b7-chroma: -2px 0 0 var(--b7-pink), 2px 0 0 var(--b7-blue); /* VHS colour split */
@@ -154,6 +159,27 @@
   --b7-stars: 1; --b7-sun-height: 220; --b7-glow: var(--b7-blue);
 }
 
+/* =====================================================================
+   THEMES – one setting changes the whole look: data-b7-theme on <html>.
+   "arcade" (default, no attribute needed) · "sunrise" · "paper".
+   The homepage admin has a dropdown for this.
+   ===================================================================== */
+
+/* SUNRISE – soft 90s anime pastels, rounded type, gentle CRT */
+html[data-b7-theme="sunrise"] {
+  --b7-font-display: "Quicksand", "Nunito", system-ui, sans-serif;
+  --b7-font-pixel:   "Nunito", system-ui, sans-serif;
+  --b7-font-body:    "Nunito", system-ui, sans-serif;
+  --b7-text-md: 1.05rem;
+  --b7-hud: #FFE6C8; --b7-ui: #FFF3E6; --b7-ui-glow: 0 0 18px rgba(255, 166, 133, .55);
+  --b7-name: 0 3px 18px rgba(0, 0, 0, .28), 0 0 34px #FFB45C;
+  --b7-glow-pink: 0 1px 6px rgba(0, 0, 0, .35); --b7-glow-blue: 0 1px 6px rgba(0, 0, 0, .35);
+  --b7-text: #FFF3E6; --b7-accent: #FF8A6B; --b7-accent-2: #FFC9A0;
+  --b7-grid: #FFC9A0; --b7-ridge-edge: #FFE6C8; --b7-sun-top: #FFF3B0; --b7-sun-bottom: #FF8A6B;
+  --b7-bezel-1: #3B2A4A; --b7-bezel-2: #1B1428; --b7-bezel-ring: #4E3A60;
+  --b7-scanlines: .08;
+}
+
 /* PAPER – a light theme for print, docs and forms: data-b7-theme="paper" */
 [data-b7-theme="paper"] {
   --b7-bg: var(--b7-cream); --b7-surface: #FFF7E8; --b7-surface-2: #F1E1C4;
@@ -161,7 +187,11 @@
   --b7-font-body: var(--b7-font-read); --b7-text-md: 1.05rem;
   --b7-line: rgba(36, 27, 51, .15); --b7-accent: #C93A72; --b7-accent-2: #1C88A6;
   --b7-shadow-cel: 4px 4px 0 rgba(36, 27, 51, .18); --b7-grain: .05;
+  --b7-hud: #C93A72; --b7-ui: #1C88A6; --b7-ui-glow: none; --b7-glow-pink: none; --b7-glow-blue: none;
+  --b7-name: 3px 3px 0 #F0508C; --b7-crt: #FFF7E8; --b7-scanlines: 0;
+  --b7-bezel-1: #F1E1C4; --b7-bezel-2: #E2CCA6; --b7-bezel-ring: #C9B48E;
 }
+html[data-b7-theme="paper"] { --b7-grid: #1C88A6; --b7-ridge: #6E5A8A; --b7-ridge-edge: #C93A72; }
 
 /* Calm mode for people who get motion-sick: everything stops drifting. */
 @media (prefers-reduced-motion: reduce) {

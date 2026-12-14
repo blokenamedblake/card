@@ -6,14 +6,14 @@
 <title>b.seven style guide</title>
 <link rel="icon" href="b7-mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500;700&family=Nunito:wght@400;600;800&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="b7-tokens.css?v=2612141500">
-<link rel="stylesheet" href="b7-base.css?v=2612141500">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Quicksand:wght@500;700&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="b7-tokens.css?v=2612151000">
+<link rel="stylesheet" href="b7-base.css?v=2612151000">
 <style>
   /* Page layout only. Colours, fonts and motion come from b7-tokens.css. */
   body { margin: 0; }
   .hero { position: relative; padding: var(--b7-space-7) var(--b7-space-5) var(--b7-space-6); text-align: center; overflow: hidden; transition: background 2s; }
-  .hero .b7-wordmark { font-size: clamp(2.6rem, 10vw, 5.5rem); font-weight: 700; letter-spacing: .2em; margin: 0 -.2em 0 0; }
+  .hero .b7-wordmark { font-size: clamp(1.6rem, 7vw, 3.6rem); margin: 0; }
   .hero p { margin: var(--b7-space-3) 0 0; color: var(--b7-cream); opacity: .85; }
   .hero .hills { position: absolute; left: 0; right: 0; bottom: -1px; height: 60px; }
   .hills path { transition: fill 2s; }
@@ -57,8 +57,10 @@
 <body>
 
 <header class="hero b7-sky">
-  <h1 class="b7-wordmark">b.seven</h1>
+  <p class="b7-hud">1UP · HI-SCORE 999999</p>
+  <h1 class="b7-wordmark">B.SEVEN</h1>
   <p>Style guide · one look for everything b.seven makes</p>
+  <p class="row" style="justify-content:center;margin-top:var(--b7-space-4)" id="themes"><span class="b7-hud">Theme:</span> <button class="b7-btn" data-th="arcade">Arcade</button> <button class="b7-btn" data-th="sunrise">Sunrise</button> <button class="b7-btn" data-th="paper">Paper</button></p>
   <svg class="hills" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
     <path style="fill:var(--b7-scene-sea)" d="M0 30 C200 0 350 10 520 30 C700 52 850 10 1000 18 C1100 22 1160 30 1200 26 V60 H0 Z"/>
     <path style="fill:var(--b7-bg)" d="M0 48 C260 34 420 40 600 46 C800 54 1000 36 1200 44 V60 H0 Z"/>
@@ -69,24 +71,24 @@
 
 <section>
   <h2 class="b7-h1"><span class="b7-pixel">01</span> The idea</h2>
-  <p>b.seven is a slow flight at sunrise. Cel-shaded like late-80s and 90s anime, coloured with the card’s Miami blue and hot pink, a little grainy like a well-loved tape, and calm enough to breathe to. Music is always nearby.</p>
-  <p class="b7-soft">Feel words: <span class="b7-chip">calm</span> <span class="b7-chip">warm</span> <span class="b7-chip">retro</span> <span class="b7-chip">human</span> <span class="b7-chip">a little worn</span> <span class="b7-chip">playful</span> <span class="b7-chip b7-chip--hot">never loud</span></p>
+  <p>b.seven is an 80s arcade cabinet at night. A black CRT, Miami blue glow, hot pink accents, pixel type and scanlines. Calm, never loud: a sunset over a neon grid, not a boss fight. The business card (design E) is the source of truth.</p>
+  <p class="b7-soft">Feel words: <span class="b7-chip">arcade at night</span> <span class="b7-chip">calm neon</span> <span class="b7-chip">retro</span> <span class="b7-chip">playful</span> <span class="b7-chip">a little worn</span> <span class="b7-chip b7-chip--hot">never loud</span></p>
   <div class="row mark-row" style="margin-top:var(--b7-space-5)">
     <img src="b7-mark.svg" alt="b.seven mark: a rising sun with seven rays">
-    <p class="b7-soft" style="max-width:520px;margin:0">The mark: a sun coming up with <b>seven rays</b>. Use it as the app icon, favicon and avatar. The wordmark is <b>b.seven</b> in Quicksand, wide spaced, lower case, with the dot drawn as a small sun.</p>
+    <p class="b7-soft" style="max-width:520px;margin:0">The mark: a sun coming up with <b>seven rays</b>. Use it as the app icon, favicon and avatar. The wordmark is <b>B.SEVEN</b> in Press Start 2P, white, with a blue glow and a pink offset shadow (the card's name style).</p>
   </div>
 </section>
 
 <section>
-  <h2 class="b7-h1"><span class="b7-pixel">02</span> The drift (the homepage scene)</h2>
-  <p class="b7-soft">Borrowed from SkyDrift, Blake's own game. No people, no story. Just a calm flight.</p>
+  <h2 class="b7-h1"><span class="b7-pixel">02</span> The cabinet (the homepage scene)</h2>
+  <p class="b7-soft">A pixel sunset over a neon grid, inside a CRT. No people. Tap the sky to change the time of day.</p>
   <div class="grid wide">
-    <div class="b7-card"><h3 class="b7-h2">Paper plane</h3><p class="b7-soft" style="margin:0">Cream paper, ink edges, two soft ribbons behind. Follows the mouse or a tilt. Drifts by itself when left alone.</p></div>
-    <div class="b7-card"><h3 class="b7-h2">Floating islands</h3><p class="b7-soft" style="margin:0">Cel-shaded, ink outlines, fading into the haze. Meadows, pines, blossom, a lighthouse, a windmill, a swing.</p></div>
-    <div class="b7-card"><h3 class="b7-h2">Cel sea</h3><p class="b7-soft" style="margin:0">Flat Miami-blue water with slow rolling wave lines and glints.</p></div>
-    <div class="b7-card"><h3 class="b7-h2">Breezes and petals</h3><p class="b7-soft" style="margin:0">Dashed wind lines carrying pink petals (fireflies at night).</p></div>
-    <div class="b7-card"><h3 class="b7-h2">Sky life</h3><p class="b7-soft" style="margin:0">Puffy toon clouds, lanterns, balloons, paper cranes, a passing whale, a big glowing star.</p></div>
-    <div class="b7-card"><h3 class="b7-h2">Sound</h3><p class="b7-soft" style="margin:0">Off until tapped. A slow, warm pad with a soft echo. Never autoplay.</p></div>
+    <div class="b7-card"><h3 class="b7-h2">Striped sun</h3><p class="b7-soft" style="margin:0">Gold to pink, with dark stripes in the lower part that slowly slide down. At night it is a small silver moon.</p></div>
+    <div class="b7-card"><h3 class="b7-h2">Neon grid</h3><p class="b7-soft" style="margin:0">Miami-blue perspective grid rolling slowly toward you. Pink by day and dusk.</p></div>
+    <div class="b7-card"><h3 class="b7-h2">Mountains</h3><p class="b7-soft" style="margin:0">Two pixel ridges with a neon edge, a valley framing the sun.</p></div>
+    <div class="b7-card"><h3 class="b7-h2">CRT glass</h3><p class="b7-soft" style="margin:0">Bezel, rounded screen, scanlines, vignette, a faint flicker. Dithered sky, chunky pixels.</p></div>
+    <div class="b7-card"><h3 class="b7-h2">Game words</h3><p class="b7-soft" style="margin:0">1UP, HI-SCORE 999999, STAGE, INSERT COIN, SELECT GAME, GAME OVER? NEVER.</p></div>
+    <div class="b7-card"><h3 class="b7-h2">Sound</h3><p class="b7-soft" style="margin:0">Off until INSERT COIN. A coin blip, then a slow synth pad with a soft echo. Never autoplay.</p></div>
   </div>
 </section>
 
@@ -115,9 +117,10 @@
 
 <section>
   <h2 class="b7-h1"><span class="b7-pixel">06</span> Type</h2>
-  <div class="type-row"><div><b>Display</b><br><small>Quicksand 500/700, wide spaced · wordmark, big moments</small></div><div class="b7-wordmark" style="font-size:3rem;font-weight:700;letter-spacing:.2em">drift</div></div>
-  <div class="type-row"><div><b>Body</b><br><small>Nunito 400 / 600 / 800 · everything you read</small></div><div><span class="b7-h1" style="display:block">Headings are Nunito 800</span>Body text is Nunito 400 at 1.05rem with 1.6 line height. Short sentences. Plain words.</div></div>
-  <div class="type-row"><div><b>Pixel</b><br><small>Press Start 2P · tiny labels only</small></div><div class="b7-pixel">Player 1 · Level 99</div></div>
+  <div class="type-row"><div><b>Display</b><br><small>Press Start 2P · names, headings, buttons. UPPER CASE</small></div><div class="b7-wordmark" style="font-size:2rem">B.SEVEN</div></div>
+  <div class="type-row"><div><b>Body</b><br><small>VT323 · everything on the screen</small></div><div style="font-size:1.4rem">Body text is VT323, Miami blue with a soft glow. Short sentences. Plain words.</div></div>
+  <div class="type-row"><div><b>Pixel</b><br><small>Press Start 2P · tiny labels (1UP, HI-SCORE)</small></div><div class="b7-hud">1UP · HI-SCORE 999999</div></div>
+  <div class="type-row"><div><b>Reading</b><br><small>Nunito · long documents and forms only (Paper theme)</small></div><div style="font-family:var(--b7-font-read)">Guides and forms people read for a while.</div></div>
   <div class="type-row"><div><b>Screen</b><br><small>VT323 · stats, code, anything on a screen</small></div><div class="b7-mono">&gt; HP 99/99 · LVL 7 · READY_</div></div>
 </section>
 
@@ -161,11 +164,11 @@
 
 <section>
   <h2 class="b7-h1"><span class="b7-pixel">11</span> Use it in a project</h2>
-<pre>&lt;link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500;700&amp;family=Nunito:wght@400;600;800&amp;family=Press+Start+2P&amp;family=VT323&amp;display=swap" rel="stylesheet"&gt;
+<pre>&lt;link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&amp;family=Quicksand:wght@500;700&amp;family=Press+Start+2P&amp;family=VT323&amp;display=swap" rel="stylesheet"&gt;
 &lt;link rel="stylesheet" href="https://blokenamedblake.github.io/card/brand/b7-tokens.css"&gt;
 &lt;link rel="stylesheet" href="https://blokenamedblake.github.io/card/brand/b7-base.css"&gt;
 
-&lt;html class="b7" data-b7-time="dawn"&gt; ... &lt;div class="b7-wear"&gt;&lt;/div&gt;</pre>
+&lt;html class="b7" data-b7-time="dawn" data-b7-theme="arcade|sunrise|paper"&gt; ... &lt;div class="b7-wear"&gt;&lt;/div&gt;</pre>
   <p class="b7-soft">Python or Android: <code>python brand/b7_tokens.py --json</code> or <code>--android</code>. Full guide: <a href="STYLE-GUIDE.md">STYLE-GUIDE.md</a>. See it all working: <a href="https://blokenamedblake.github.io/">the homepage</a>.</p>
 </section>
 
@@ -189,7 +192,9 @@
   }
   var pots = [["b7-ink","Ink"],["b7-night","Night"],["b7-dusk","Dusk"],["b7-pink","Pink"],["b7-coral","Coral"],["b7-amber","Amber"],["b7-gold","Gold"],["b7-cream","Cream"],["b7-blue","Miami blue"],["b7-mint","Mint"],["b7-teal","Teal"],["b7-moss","Moss"],["b7-silver","Silver"]];
   var jobs = [["b7-bg","Background"],["b7-surface","Surface"],["b7-surface-2","Raised surface"],["b7-text","Text"],["b7-text-soft","Soft text"],["b7-text-faint","Faint text"],["b7-accent","Accent"],["b7-accent-2","Accent 2"],["b7-highlight","Highlight"],["b7-glow","Glow"],["b7-screen","Screen"],["b7-good","Good"],["b7-warn","Warn"],["b7-bad","Bad"]];
-  var scene = [["b7-scene-top","Sky top"],["b7-scene-hor","Horizon / haze"],["b7-scene-sea","Sea"],["b7-scene-crest","Wave lines, trails"],["b7-scene-light","Sunlight"],["b7-scene-cloud","Clouds"],["b7-scene-petal","Petals"],["b7-sun","Sun (UI)"]];
+  var scene = [["b7-sky-1","Sky top"],["b7-sky-3","Sky middle"],["b7-sky-5","Horizon"],["b7-sun-top","Sun top"],["b7-sun-bottom","Sun bottom"],["b7-grid","Grid"],["b7-ridge","Mountains"],["b7-ridge-edge","Mountain edge"]];
+  var ths = document.querySelectorAll("#themes button");
+  ths.forEach(function (b) { b.addEventListener("click", function () { if (b.dataset.th === "arcade") root.removeAttribute("data-b7-theme"); else root.setAttribute("data-b7-theme", b.dataset.th); setTimeout(draw, 50); }); });
   function draw() { swatches("pots", pots); swatches("jobs", jobs); swatches("scene", scene); }
   draw();
   var btns = document.querySelectorAll("#times button");

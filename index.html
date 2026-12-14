@@ -1,12 +1,12 @@
 <!doctype html><html lang="en-AU"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Loading…</title><style>body{background:#000;color:#5effc4;font:16px system-ui;display:grid;place-items:center;height:100vh;margin:0}</style>
-<script src="config.js?v=2612141500"></script>
+<script src="config.js?v=2612151000"></script>
 <script>document.write('<script src="content.js?t=' + Date.now() + '"><\/script>')</script>
-<script src="load.js?v=2612141500"></script>
+<script src="load.js?v=2612151000"></script>
 <script>
   // Sends the tap to the design chosen in config.js
-  var V="2612141500"; var C = window.CARD, q = location.search;
+  var V="2612151000"; var C = window.CARD, q = location.search;
   if (/[?&]preview=1/.test(q)) { try { C = JSON.parse(localStorage.getItem("cardDraft")) || C; } catch (e) {} }
   var d = (C && C.design || "a").toLowerCase();
   location.replace((({a:"a.html",b:"b.html",c:"c.html",d:"d.html",e:"e.html"})[d] || "a.html") + (q ? q + "&" : "?") + "v=" + V);
