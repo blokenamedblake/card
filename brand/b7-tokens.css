@@ -47,31 +47,30 @@
   --b7-warn:        var(--b7-amber);
   --b7-bad:         var(--b7-coral);
 
-  /* ---------- 3. SCENE (sky, sun, hills) – default = SUNRISE ---------- */
-  --b7-sky-1:    #1B1435;  /* top of sky */
+  /* ---------- 3. SCENE (the drift: sky, sea, sun) – default = DAWN ---------- */
+  --b7-sky-1:    #2E2466;  /* top of sky (UI gradients) */
   --b7-sky-2:    #4A2C6E;
   --b7-sky-3:    #B64E86;
   --b7-sky-4:    #FF8A6B;
-  --b7-sky-5:    #FFC977;  /* horizon */
-  --b7-sun:      #FFE6A6;
+  --b7-sky-5:    #FFC9A0;  /* horizon */
+  --b7-sun:      #FFE6B8;
   --b7-sun-glow: #FFB45C;
-  --b7-cloud:    #F7B6A8;
-  --b7-cloud-shade: #8E4F86;
-  --b7-hill-far: #6E4A8E;
-  --b7-hill-mid: #3B3466;
-  --b7-hill-near:#1D1834;
-  --b7-figure:   #120E22;  /* the Bazzas */
-  --b7-beard:    var(--b7-silver);
-  --b7-rim:      #FFB45C;  /* rim light on figures */
-  --b7-stars:    .35;      /* 0 = no stars, 1 = full night */
-  --b7-sun-y:    0px;      /* sun height offset (scene only) */
+  --b7-scene-top:   #33287A;  /* 3D sky, straight up */
+  --b7-scene-hor:   #FFA585;  /* 3D sky at the horizon, and the haze */
+  --b7-scene-sea:   #3F86D6;  /* the sea (Miami blue, deepened) */
+  --b7-scene-crest: #FFE6C8;  /* wave lines, trails */
+  --b7-scene-light: #FFC9A0;  /* sunlight on the islands */
+  --b7-scene-cloud: #FFD6DC;
+  --b7-scene-petal: #F0508C;  /* petals on the breeze */
+  --b7-stars:    .25;      /* 0 = no stars, 1 = full night */
+  --b7-sun-height: 70;     /* sun height above the sea (scene units) */
 
   /* ---------- 4. TYPE ---------- */
-  --b7-font-display: "Yellowtail", "Brush Script MT", cursive;   /* the wordmark, big moments */
+  --b7-font-display: "Quicksand", "Nunito", system-ui, sans-serif; /* the wordmark, big moments (wide tracking) */
   --b7-font-body:    "Nunito", system-ui, "Segoe UI", sans-serif;/* everything you read */
   --b7-font-pixel:   "Press Start 2P", monospace;                 /* tiny labels, game bits */
   --b7-font-mono:    "VT323", ui-monospace, monospace;            /* screens, code, stats */
-  --b7-fonts-url:    "https://fonts.googleapis.com/css2?family=Yellowtail&family=Nunito:wght@400;600;800&family=Press+Start+2P&family=VT323&display=swap";
+  --b7-fonts-url:    "https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500;700&family=Nunito:wght@400;600;800&family=Press+Start+2P&family=VT323&display=swap";
 
   --b7-text-xs:  .78rem;
   --b7-text-sm:  .9rem;
@@ -113,22 +112,25 @@
    and the semantic glow, so UI stays readable in every mode.
    ===================================================================== */
 [data-b7-time="day"] {
-  --b7-sky-1: #2FB4D6; --b7-sky-2: #6CCBE0; --b7-sky-3: #A9E1E6; --b7-sky-4: #E7F2DC; --b7-sky-5: #FFE9C4;
-  --b7-sun: #FFF6D8; --b7-sun-glow: #FFE08A; --b7-cloud: #FFFFFF; --b7-cloud-shade: #A9C7DA;
-  --b7-hill-far: #86AFC4; --b7-hill-mid: #3F7D5C; --b7-hill-near: #22443A; --b7-figure: #14241F;
-  --b7-rim: #FFF1C2; --b7-stars: 0; --b7-sun-y: -260px; --b7-glow: var(--b7-gold);
+  --b7-sky-1: #2F8FE0; --b7-sky-2: #6CCBE0; --b7-sky-3: #A9E1E6; --b7-sky-4: #E7F2DC; --b7-sky-5: #FFE9C4;
+  --b7-sun: #FFF6D8; --b7-sun-glow: #FFE08A;
+  --b7-scene-top: #3A8FE0; --b7-scene-hor: #FFE6CC; --b7-scene-sea: #2FB4D6; --b7-scene-crest: #FFFFFF;
+  --b7-scene-light: #FFF4E0; --b7-scene-cloud: #FFFFFF; --b7-scene-petal: #FF9EC4;
+  --b7-stars: 0; --b7-sun-height: 300; --b7-glow: var(--b7-gold);
 }
 [data-b7-time="dusk"] {
   --b7-sky-1: #2A1747; --b7-sky-2: #6E2B6B; --b7-sky-3: #F0508C; --b7-sky-4: #FF7A4F; --b7-sky-5: #FFB45C;
-  --b7-sun: #FFD9A0; --b7-sun-glow: #FF7A4F; --b7-cloud: #FF9C8A; --b7-cloud-shade: #6E2B6B;
-  --b7-hill-far: #5A2E5E; --b7-hill-mid: #3A1E45; --b7-hill-near: #1A0F24; --b7-figure: #0E0816;
-  --b7-rim: #FF7A4F; --b7-stars: .2; --b7-sun-y: 70px; --b7-glow: var(--b7-pink);
+  --b7-sun: #FFD9A0; --b7-sun-glow: #FF7A4F;
+  --b7-scene-top: #3A1F6E; --b7-scene-hor: #FF8A6B; --b7-scene-sea: #5B4FC0; --b7-scene-crest: #FFD2B0;
+  --b7-scene-light: #FFB98A; --b7-scene-cloud: #FFB0A8; --b7-scene-petal: #FFD23F;
+  --b7-stars: .3; --b7-sun-height: 25; --b7-glow: var(--b7-pink);
 }
 [data-b7-time="night"] {
   --b7-sky-1: #05060F; --b7-sky-2: #0E1430; --b7-sky-3: #1B2550; --b7-sky-4: #2B3A6B; --b7-sky-5: #3E4F82;
-  --b7-sun: #E8EEF5; --b7-sun-glow: #7FA3D9; --b7-cloud: #3E4F82; --b7-cloud-shade: #141B33;
-  --b7-hill-far: #24305A; --b7-hill-mid: #161E3C; --b7-hill-near: #0B0F1E; --b7-figure: #05070F;
-  --b7-rim: #7FA3D9; --b7-stars: 1; --b7-sun-y: -200px; --b7-glow: var(--b7-blue);
+  --b7-sun: #E8EEF5; --b7-sun-glow: #7FA3D9;
+  --b7-scene-top: #070A22; --b7-scene-hor: #22305E; --b7-scene-sea: #12345A; --b7-scene-crest: #9FE8FF;
+  --b7-scene-light: #A8C8FF; --b7-scene-cloud: #3F4A7F; --b7-scene-petal: #5EFFC4;
+  --b7-stars: 1; --b7-sun-height: 220; --b7-glow: var(--b7-blue);
 }
 
 /* PAPER – a light theme for print, docs and forms: data-b7-theme="paper" */
