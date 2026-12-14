@@ -111,15 +111,40 @@
       if (s < 1) k = Math.max(k, 1 - s);
       return k;
     };
+    // Demon flicker: a faint image flashes behind you now and then
+    const E = C.effects || {}, demon = new Image(), every = E.demonEvery || [4, 12];
+    if (E.demon) demon.src = E.demon;
+    let flash = null, burst = 0, nextFlash = performance.now() + 3000;
+    function demonNow(now) {
+      if (!E.demon || !demon.complete || !demon.naturalWidth) return null;
+      if (now >= nextFlash) {
+        if (!burst) burst = 1 + Math.floor(Math.random() * 3);
+        flash = { until: now + 50 + Math.random() * 110, x: Math.random(), s: .75 + Math.random() * .45, flip: Math.random() < .5, a: .14 + Math.random() * .16 };
+        burst--;
+        nextFlash = burst ? now + 60 + Math.random() * 140 : now + (every[0] + Math.random() * (every[1] - every[0])) * 1000;
+      }
+      return flash && now < flash.until ? flash : null;
+    }
     S.current = () => S.mode === "greeting" ? greeting : S.mode === "standing" ? standing : null;
     // Draw the current frame into ctx (w x h), letterboxed to keep aspect
     S.draw = (ctx, w, h, t) => {
       let el = S.current(), sw, sh;
-      if (el && el.readyState >= 2) { sw = el.videoWidth; sh = el.videoHeight; }
+      let real = false;
+      if (el && el.readyState >= 2) { sw = el.videoWidth; sh = el.videoHeight; real = true; }
       else { ph.draw(t); el = ph.canvas; sw = el.width; sh = el.height; }
-      const s = Math.min(w / sw, h / sh), dw = sw * s, dh = sh * s;
-      ctx.drawImage(el, (w - dw) / 2, h - dh, dw, dh);
-      return { x: (w - dw) / 2, y: h - dh, w: dw, h: dh };
+      const cut = real ? (m.cropBottom || 0) : 0, srcH = sh * (1 - cut);   // trim the bottom of the video
+      const s = Math.min(w / sw, h / srcH), dw = sw * s, dh = srcH * s, x = (w - dw) / 2, y = h - dh;
+      const f = real && demonNow(performance.now());
+      if (f) {
+        const ih = dh * f.s, iw = ih * demon.naturalWidth / demon.naturalHeight;
+        ctx.save(); ctx.globalAlpha = f.a;
+        ctx.translate(x + f.x * (dw - iw) + (f.flip ? iw : 0), y + dh - ih); if (f.flip) ctx.scale(-1, 1);
+        ctx.drawImage(demon, 0, 0, iw, ih); ctx.restore();
+        ctx.globalCompositeOperation = "lighten";     // you stay in front; the demon shows only through the dark parts
+      }
+      ctx.drawImage(el, 0, 0, sw, srcH, x, y, dw, dh);
+      ctx.globalCompositeOperation = "source-over";
+      return { x, y, w: dw, h: dh };
     };
     // Play greeting. Returns false if no greeting file yet.
     S.playGreeting = ({ onPoint, onEnd } = {}) => {

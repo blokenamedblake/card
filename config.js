@@ -7,13 +7,13 @@
 window.CARD = {
 
   // Which design the NFC link opens: "a" (Projector), "b" (Foil), "c" (Arcade), "d" (Projector, your colours), "e" (Arcade, your colours)
-  design: "d",
+  design: "e",
 
   // ---- Who you are ----
   firstName: "Blake",
   lastName:  "",                       // optional, used in the saved contact
   company:   "Bseven",
-  title:     "Universe Ponderer & Cool App Builder",
+  title:     "Universe Ponderer & App Builder",
   tagline:   "Apps, automation and other useful mischief.",
   location:  "Canberra, ACT",
   phone:     "",        // goes in the saved contact – leave "" to remove
@@ -39,13 +39,18 @@ window.CARD = {
     { icon: "🏀", title: "Pro basketball watcher", text: "Courtside energy. Couch location.",                         level: 99 },
     { icon: "❤️", title: "Full-time wife adorer",   text: "Undefeated. Unpaid. Best job going.",                      level: 99 },
     { icon: "🕹️", title: "Retro gaming",           text: "Old games, new hardware, too many controllers.",           level: 81 },
-    { icon: "🌱", title: "Indoor hydro",           text: "Growing food under lights, in coco coir.",                  level: 64 },
+    { icon: "🌱", title: "Alternative gardening",  text: "Automating nature's processes to feed the world.",          level: 64 },
+    { icon: "👂", title: "A listening ear",        text: "Mental health injury and return-to-work support.",          level: 90 },
+    { icon: "🚑", title: "Patient transport",      text: "Local and border-town patient transport services.",         level: 85 },
     { icon: "🏠", title: "Home lab tinkerer",      text: "The network is fine. Mostly.",                              level: 77 }
   ],
 
   // ---- Effects (true = on, false = off) ----
   effects: {
-    loopGlitch: true                  // glitch burst where the video loops
+    loopGlitch: true,                 // glitch burst where the video loops
+    grain: true,                      // retro-futuristic film grain + VHS wobble (designs C and E)
+    demon: "media/demon.png",         // image that flickers behind you now and then ("" = off)
+    demonEvery: [4, 12]               // seconds between flickers (random in this range)
   },
 
   // ---- Projects (used by the easter eggs; 'flyby' = "plane" or an emoji that flies across the page) ----
@@ -78,6 +83,7 @@ window.CARD = {
     greeting: "media/greeting.mp4",   // you saying hello, with sound
     headshot: "media/headshot.jpg",   // photo saved into the contact
     pointAt:  9.4,                    // second in the greeting when you point at Save Contact
+    cropBottom: 0.22,                 // cut this share off the bottom of the video (0 = none, 0.2 = a fifth)
     pointFor: 2.5                     // how many seconds the button glows
   },
 
