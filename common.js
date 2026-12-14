@@ -89,6 +89,7 @@
     const m = C.media || {};
     const ph = makePlaceholder();
     const S = { mode: "placeholder", hasStanding: false, hasGreeting: false, playing: false };
+    let switchAt = 0;
     const standing = makeVideo(m.standing, true);
     const greeting = makeVideo(m.greeting, false);
     standing.addEventListener("loadeddata", () => { S.hasStanding = true; if (S.mode === "placeholder") S.mode = "standing"; });
@@ -98,6 +99,18 @@
     // iOS sometimes needs a gesture before muted autoplay
     document.addEventListener("pointerdown", () => standing.play().catch(() => {}), { once: true });
 
+    // Glitch strength 0..1: near the loop seam, and just after switching videos
+    S.glitch = () => {
+      if (C.effects && C.effects.loopGlitch === false) return 0;
+      let k = 0;
+      if (S.mode === "standing" && standing.duration) {
+        const t = standing.currentTime, e = Math.min(t, standing.duration - t);
+        if (e < .35) k = 1 - e / .35;
+      }
+      const s = (performance.now() - switchAt) / 400;
+      if (s < 1) k = Math.max(k, 1 - s);
+      return k;
+    };
     S.current = () => S.mode === "greeting" ? greeting : S.mode === "standing" ? standing : null;
     // Draw the current frame into ctx (w x h), letterboxed to keep aspect
     S.draw = (ctx, w, h, t) => {
@@ -112,7 +125,7 @@
     S.playGreeting = ({ onPoint, onEnd } = {}) => {
       if (!S.hasGreeting) { onEnd && onEnd(false); return false; }
       if (S.playing) { greeting.pause(); greeting.currentTime = 0; }
-      S.mode = "greeting"; S.playing = true;
+      S.mode = "greeting"; S.playing = true; switchAt = performance.now();
       greeting.currentTime = 0; greeting.muted = false;
       greeting.play().catch(() => {});
       let pointed = false;
@@ -122,10 +135,27 @@
         requestAnimationFrame(tick);
       };
       tick();
-      greeting.onended = () => { S.playing = false; S.mode = S.hasStanding ? "standing" : "placeholder"; onEnd && onEnd(true); };
+      greeting.onended = () => { S.playing = false; switchAt = performance.now(); S.mode = S.hasStanding ? "standing" : "placeholder"; onEnd && onEnd(true); };
       return true;
     };
     return S;
+  }
+
+  /* ---------- Glitch burst: torn slices, colour split, static lines ---------- */
+  function glitch(ctx, w, h, k) {
+    if (k <= 0) return;
+    const cv = ctx.canvas, n = 3 + Math.floor(k * 7);
+    ctx.save();
+    for (let i = 0; i < n; i++) {
+      const y = Math.random() * h, hh = 2 + Math.random() * h * .07, dx = (Math.random() - .5) * w * .18 * k;
+      ctx.drawImage(cv, 0, y, w, hh, dx, y, w, hh);
+    }
+    ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = .35 * k;
+    const off = Math.max(2, w * .012) * k;
+    ctx.drawImage(cv, off, 0); ctx.drawImage(cv, -off, 0);
+    ctx.globalAlpha = .5 * k; ctx.fillStyle = "#fff";
+    for (let i = 0; i < 4; i++) ctx.fillRect(0, Math.random() * h, w, 1 + Math.random() * 2);
+    ctx.restore();
   }
 
   /* ---------- Glow helper for "Save contact" ---------- */
@@ -134,5 +164,5 @@
   /* ---------- Hex colour to rgb ---------- */
   function rgb(hex) { const n = parseInt(hex.replace("#", ""), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
 
-  window.Card = { C, $, $$, esc, fillFields, saveContact, renderList, createSource, glow, rgb, fullName };
+  window.Card = { C, $, $$, esc, fillFields, saveContact, renderList, createSource, glow, glitch, rgb, fullName };
 })();
