@@ -195,7 +195,7 @@ window.CARD_CONTENT = ${JSON.stringify(diff(DEFAULTS, data), null, 2)};
 
   // Unpublished draft on this device?
   const draft = localStorage.getItem("cardDraft");
-  if (draft && draft !== JSON.stringify(LIVE)) {
+  if (draft && Object.keys(diff(LIVE, JSON.parse(draft))).length) {   // only warn if something really differs
     document.getElementById("draftBar").style.display = "block";
     document.getElementById("draftWhen").textContent = localStorage.getItem("cardDraftAt") ? `(saved ${localStorage.getItem("cardDraftAt")})` : "";
     document.getElementById("useDraft").onclick = () => { data = window.cardMerge(DEFAULTS, JSON.parse(draft)); render(); document.getElementById("draftBar").style.display = "none"; toast("Draft loaded. Publish when ready."); };
