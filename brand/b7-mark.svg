@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- b.seven mark: a sun coming up with seven rays (seven Bazzas). Colours match b7-tokens.css. -->
+  <defs>
+    <linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE6A6"/><stop offset="1" stop-color="#F0508C"/></linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B1435"/><stop offset="1" stop-color="#4A2C6E"/></linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <g stroke="#FFB45C" stroke-width="3.2" stroke-linecap="round">
+    <path d="M32 18v-7M22.3 21.8l-4.6-5.2M41.7 21.8l4.6-5.2M15.6 30.2l-6.6-2.4M48.4 30.2l6.6-2.4M12.6 39.6l-6.8-.4M51.4 39.6l6.8-.4"/>
+  </g>
+  <path d="M14 44a18 18 0 0 1 36 0z" fill="url(#s)"/>
+  <path d="M8 44h48" stroke="#F6E9D2" stroke-width="3" stroke-linecap="round"/>
+  <path d="M16 51h32" stroke="#2FB4D6" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>
+</svg>
