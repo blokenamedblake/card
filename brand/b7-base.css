@@ -22,20 +22,22 @@
 .b7 ::selection { background: var(--b7-accent); color: var(--b7-ink); }
 
 /* ---------- Type ---------- */
-.b7-wordmark {
+.b7-wordmark {                    /* B.SEVEN – the card's name style */
   font-family: var(--b7-font-display);
-  font-weight: 500;
-  line-height: 1;
-  color: var(--b7-cream);
-  letter-spacing: .32em;
-  margin-right: -.32em;            /* keeps wide-tracked text centred */
-  text-shadow: 0 3px 18px rgba(0, 0, 0, .28), 0 0 34px var(--b7-glow);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--b7-text-strong);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  text-shadow: var(--b7-name);
 }
+.b7-hud { font-family: var(--b7-font-pixel); font-size: 10px; text-transform: uppercase; color: var(--b7-hud); text-shadow: var(--b7-glow-pink); }
 .b7-retro { text-shadow: var(--b7-chroma), 0 0 18px var(--b7-glow); }  /* VHS colour split, for retro bits */
-.b7-h1, .b7-h2, .b7-h3 { font-family: var(--b7-font-body); font-weight: 800; line-height: 1.15; margin: 0 0 .4em; }
-.b7-h1 { font-size: var(--b7-text-xl); }
-.b7-h2 { font-size: var(--b7-text-lg); }
-.b7-h3 { font-size: var(--b7-text-md); color: var(--b7-text-soft); }
+.b7-h1, .b7-h2, .b7-h3 { font-family: var(--b7-font-display); font-weight: 400; text-transform: uppercase; line-height: 1.15; margin: 0 0 .4em; }
+.b7-h1 { font-size: clamp(16px, 3vw, 24px); color: var(--b7-text-strong); text-shadow: var(--b7-name); }
+.b7-h2 { font-size: 11px; color: var(--b7-hud); text-shadow: var(--b7-glow-pink); }
+.b7-h2::before { content: "> "; }
+.b7-h3 { font-size: 9px; color: var(--b7-text-soft); }
 .b7-pixel { font-family: var(--b7-font-pixel); font-size: .62rem; letter-spacing: .08em; text-transform: uppercase; }
 .b7-mono  { font-family: var(--b7-font-mono); font-size: 1.25em; color: var(--b7-screen); }
 .b7-soft  { color: var(--b7-text-soft); }
@@ -49,23 +51,29 @@
   box-shadow: var(--b7-shadow-cel);
 }
 
-/* ---------- Buttons ---------- */
+/* ---------- Buttons: INSERT COIN (outline) and SAVE GAME (--alt) ---------- */
 .b7-btn {
-  display: inline-flex; align-items: center; gap: var(--b7-space-2);
-  font: 800 var(--b7-text-sm) var(--b7-font-body);
-  padding: var(--b7-space-3) var(--b7-space-5);
-  border: 2px solid var(--b7-ink);
-  border-radius: 999px;
-  background: var(--b7-accent); color: var(--b7-ink);
-  box-shadow: var(--b7-shadow-cel);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--b7-space-2);
+  min-height: 48px; padding: 0 var(--b7-space-5);
+  font: 11px var(--b7-font-pixel); letter-spacing: .05em; text-transform: uppercase;
+  border: 3px solid var(--b7-ui); border-radius: var(--b7-radius-sm);
+  background: var(--b7-ink); color: var(--b7-ui);
+  box-shadow: var(--b7-ui-glow); text-shadow: var(--b7-glow-blue);
   cursor: pointer; text-decoration: none;
-  transition: transform var(--b7-fast) var(--b7-ease-pop), box-shadow var(--b7-fast) var(--b7-ease);
+  transition: transform var(--b7-fast) var(--b7-ease-pop), color var(--b7-fast) var(--b7-ease);
 }
-.b7-btn:hover  { transform: translate(-1px, -2px); box-shadow: 6px 7px 0 rgba(0,0,0,.5); color: var(--b7-ink); }
-.b7-btn:active { transform: translate(3px, 3px); box-shadow: 0 0 0 rgba(0,0,0,0); }
-.b7-btn--alt   { background: var(--b7-accent-2); }
-.b7-btn--ghost { background: transparent; color: var(--b7-text); border-color: var(--b7-line); box-shadow: none; }
-.b7-btn--ghost:hover { color: var(--b7-text); border-color: var(--b7-text-soft); box-shadow: none; }
+.b7-btn:hover  { color: var(--b7-text-strong); }
+.b7-btn:active { transform: translateY(3px); }
+.b7-btn--alt   { background: var(--b7-pink); color: var(--b7-white); border-color: var(--b7-pink-light); box-shadow: 0 6px 0 var(--b7-pink-dark); text-shadow: none; }
+.b7-btn--alt:hover { color: var(--b7-white); }
+.b7-btn--alt:active { box-shadow: 0 2px 0 var(--b7-pink-dark); }
+.b7-btn--ghost { border-color: var(--b7-line); box-shadow: none; }
+
+/* ---------- CRT: bezel + screen with scanlines ---------- */
+.b7-bezel { padding: 14px; border-radius: 22px; background: var(--b7-bezel); box-shadow: 0 0 0 2px var(--b7-bezel-ring), 0 18px 40px -10px rgba(47,180,214,.25); }
+.b7-crt { position: relative; overflow: hidden; border-radius: 18px / 24px; background: var(--b7-crt); box-shadow: inset 0 0 40px rgba(0,0,0,.9); }
+.b7-crt::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgba(0,0,0,var(--b7-scanlines)) 0 2px, transparent 2px 4px), radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,.6)); }
 
 /* ---------- Chip / tag ---------- */
 .b7-chip {
@@ -75,12 +83,8 @@
 }
 .b7-chip--hot { background: var(--b7-highlight); color: var(--b7-ink); border-color: transparent; }
 
-/* ---------- Divider: a little horizon line ---------- */
-.b7-rule {
-  border: 0; height: 2px; margin: var(--b7-space-6) 0;
-  background: linear-gradient(90deg, transparent, var(--b7-sky-4) 20%, var(--b7-sky-5) 50%, var(--b7-sky-3) 80%, transparent);
-  opacity: .7;
-}
+/* ---------- Divider: dashed blue line, like the card ---------- */
+.b7-rule { border: 0; border-top: 2px dashed var(--b7-line); margin: var(--b7-space-6) 0; }
 
 /* ---------- Sky panel: drop the sunrise behind anything ---------- */
 .b7-sky {
