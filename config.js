@@ -13,8 +13,8 @@ window.CARD = {
   firstName: "Blake",
   lastName:  "",                       // optional, used in the saved contact
   company:   "b.seven",
-  showCardLink: true,                 // show your website link in the PLAYER 1 box (tap = open it)
-  cardUrl:   "https://blokenamedblake.github.io/",   // the link shown. "" = this card page's own address
+  showCardLink: true,                 // show your website link in the PLAYER 1 box
+  siteUrl:   "https://blokenamedblake.github.io/",   // where that link goes
   title:     "I Do Computers",
   tagline:   "I do computers… and stuff. Apps, automation and other useful mischief.",
   location:  "Canberra, ACT",
