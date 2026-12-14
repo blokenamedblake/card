@@ -98,7 +98,7 @@
   fillFields();
   renderList("#contact", [
     ...(C.emails || []).map(e => ({ href: `mailto:${e.address}`, k: `EMAIL · ${e.label}`, v: e.address })),
-    ...(C.phone ? [{ href: `tel:${C.phone.replace(/\s/g, "")}`, k: "PHONE", v: C.phone }] : []),
+    ...(C.phone && C.showPhoneOnPage ? [{ href: `tel:${C.phone.replace(/\s/g, "")}`, k: "PHONE", v: C.phone }] : []),
     ...(C.links || []).map(l => ({ href: l.url, k: "LINK", v: l.label, ext: 1 }))
   ], r => `<a href="${esc(r.href)}" ${r.ext ? 'target="_blank" rel="noopener"' : ""}><small>${esc(r.k.toUpperCase())}</small>${esc(r.v)}</a>`);
   renderList("#things", C.thingsIDo, t => `<div class="skill"><div class="row"><span>${esc(t.icon)} ${esc(t.title)}</span><span class="lv">LV ${esc(t.level ?? 50)}</span></div><div class="bar"><i data-w="${Math.max(1, Math.min(99, t.level ?? 50))}"></i></div><p>${esc(t.text)}</p></div>`);

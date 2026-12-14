@@ -13,10 +13,11 @@ window.CARD = {
   firstName: "Blake",
   lastName:  "",                       // optional, used in the saved contact
   company:   "Bseven",
-  title:     "Founder & App Developer",
+  title:     "Universe Ponderer & Cool App Builder",
   tagline:   "Apps, automation and other useful mischief.",
   location:  "Canberra, ACT",
-  phone:     "",                       // e.g. "+61 400 000 000" – leave "" to hide
+  phone:     "",        // goes in the saved contact – leave "" to remove
+  showPhoneOnPage: false,              // true = also show the number on the page
 
   // ---- Emails ----
   emails: [
@@ -32,6 +33,7 @@ window.CARD = {
 
   // ---- Things I do (edit freely; 'level' is used by the Arcade design, 1 to 99) ----
   thingsIDo: [
+    { icon: "🌌", title: "Universe ponderer",      text: "Big questions, small hours.",                               level: 99 },
     { icon: "📱", title: "Bespoke apps",           text: "Android apps built for one job, done properly.",          level: 92 },
     { icon: "🐍", title: "Python automation",      text: "If it is boring and repeats, a script does it now.",      level: 88 },
     { icon: "🏀", title: "Pro basketball watcher", text: "Courtside energy. Couch location.",                         level: 99 },
@@ -46,7 +48,7 @@ window.CARD = {
     standing: "media/standing.mp4",   // 10 s silent loop of you
     greeting: "media/greeting.mp4",   // you saying hello, with sound
     headshot: "media/headshot.jpg",   // photo saved into the contact
-    pointAt:  9.8,                    // second in the greeting when you point at Save Contact
+    pointAt:  9.4,                    // second in the greeting when you point at Save Contact
     pointFor: 2.5                     // how many seconds the button glows
   },
 

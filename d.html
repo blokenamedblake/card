@@ -110,7 +110,7 @@
 
   renderList("#contact", [
     ...(C.emails || []).map(e => ({ href: `mailto:${e.address}`, ico: "✉", k: e.label, v: e.address })),
-    ...(C.phone ? [{ href: `tel:${C.phone.replace(/\s/g, "")}`, ico: "☎", k: "Phone", v: C.phone }] : []),
+    ...(C.phone && C.showPhoneOnPage ? [{ href: `tel:${C.phone.replace(/\s/g, "")}`, ico: "☎", k: "Phone", v: C.phone }] : []),
     ...(C.links || []).map(l => ({ href: l.url, ico: l.icon || "↗", k: "Link", v: l.label, ext: 1 }))
   ], r => `<a class="row" href="${esc(r.href)}" ${r.ext ? 'target="_blank" rel="noopener"' : ""}><span class="ico">${esc(r.ico)}</span><span><small>${esc(r.k)}</small><b>${esc(r.v)}</b></span></a>`);
   renderList("#things", C.thingsIDo, t => `<div class="thing"><div class="e">${esc(t.icon)}</div><b>${esc(t.title)}</b><span>${esc(t.text)}</span></div>`);
