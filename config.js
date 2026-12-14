@@ -80,10 +80,11 @@ window.CARD = {
   // ---- Background music (made in the browser; plays only after the ♫ Music tap) ----
   music: {
     on: true,                         // false = no music button
+    echo: { delay: 0.38, level: 0.3, room: 1.2 },   // voice clips: ONE whispery repeat. delay = seconds, level 0-1 (0 = no repeat), room = reverb seconds
     volume: 0.5,                      // 0 to 1
     bpm: 96,                          // speed
     everyBars: 4,                     // a voice snippet every N bars
-    // Voice clips dropped into the music (they sound far away, with echo). start/end in seconds; 0/0 = whole file
+    // Voice clips dropped into the music (slightly far away, with one whispery repeat). start/end in seconds; 0/0 = whole file
     voices: [
       { file: "media/idocomputers.m4a", start: 0,    end: 0,   says: "I do computers and stuff" },
       { file: "media/voice.m4a",        start: 0.42, end: 0.98, says: "G'day" },
