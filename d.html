@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B0B0F">
+<title>Card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<script src="common.js"></script>
+<style>
+  :root { --h: #2FB4D6; --hr: 47,180,214; --bg: #0B0B0F; --pink: #F0508C; --silver: #C0C4CC; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); color: #FFFFFF; font-family: Rajdhani, system-ui, sans-serif; }
+  body { min-height: 100dvh; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+
+  .hero { position: relative; height: 100dvh; min-height: 560px; max-height: 900px; display: flex; flex-direction: column; align-items: center; padding: max(18px, env(safe-area-inset-top)) 16px 18px; }
+  .hero::before { /* faint grid floor */
+    content: ""; position: absolute; inset: 55% -20% 0; background:
+      linear-gradient(rgba(var(--hr),.10) 1px, transparent 1px) 0 0/100% 28px,
+      linear-gradient(90deg, rgba(var(--hr),.10) 1px, transparent 1px) 0 0/28px 100%;
+    transform: perspective(300px) rotateX(62deg); transform-origin: top; mask: linear-gradient(transparent, #000 30%, transparent);
+    pointer-events: none;
+  }
+  .id { text-align: center; z-index: 2; }
+  .co { letter-spacing: .5em; font-size: 13px; color: var(--pink); text-transform: uppercase; }
+  .name { font-size: clamp(40px, 12vw, 60px); font-weight: 700; line-height: 1; letter-spacing: .04em; color: #fff; text-shadow: 0 0 18px rgba(var(--hr),.7); }
+  .role { font-size: 17px; color: var(--silver); margin-top: 2px; }
+
+  .stage { position: relative; flex: 1; width: 100%; max-width: 420px; margin-top: 6px; }
+  #holo { position: absolute; left: 0; right: 0; top: 0; bottom: 34px; width: 100%; height: calc(100% - 34px);
+          filter: drop-shadow(0 0 4px rgba(var(--hr),.9)); z-index: 2; }
+  .beam { position: absolute; left: 50%; bottom: 30px; width: 78%; height: 92%; transform: translateX(-50%);
+          background: linear-gradient(to top, rgba(var(--hr),.28), rgba(var(--hr),.04) 70%, transparent);
+          clip-path: polygon(38% 100%, 62% 100%, 100% 0, 0 0); filter: blur(6px); animation: beam 3s ease-in-out infinite; }
+  @keyframes beam { 50% { opacity: .65 } }
+  .disc { position: absolute; left: 50%; bottom: 14px; width: 62%; aspect-ratio: 4/1; transform: translateX(-50%); border-radius: 50%;
+          background: radial-gradient(closest-side, rgba(var(--hr),.95), rgba(var(--hr),.35) 45%, rgba(var(--hr),.08) 75%, transparent);
+          box-shadow: 0 0 40px rgba(var(--hr),.6), inset 0 0 20px rgba(255,255,255,.5); z-index: 1; mix-blend-mode: screen; }
+  .disc::after { content: ""; position: absolute; inset: 18% 14%; border-radius: 50%; border: 2px solid rgba(240,80,140,.8); animation: spin 6s linear infinite; border-style: dashed; }
+  @keyframes spin { to { transform: rotate(360deg) } }
+  .scan { position: absolute; inset: 0; z-index: 3; pointer-events: none;
+          background: repeating-linear-gradient(to bottom, rgba(0,0,0,.28) 0 1px, transparent 1px 3px); mix-blend-mode: multiply; }
+  .hint { position: absolute; top: 2px; left: 0; right: 0; text-align: center; z-index: 4; font-size: 12px; letter-spacing: .3em; color: var(--h); opacity: .55; pointer-events: none; }
+  body.has-video .hint { display: none; }
+
+  .btns { display: grid; gap: 10px; width: 100%; max-width: 380px; z-index: 5; }
+  .btn { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; border-radius: 14px; font: 700 19px Rajdhani, sans-serif; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; border: 0; width: 100%; }
+  .hear { background: transparent; color: var(--h); border: 1.5px solid var(--h); box-shadow: inset 0 0 18px rgba(var(--hr),.25), 0 0 14px rgba(var(--hr),.25); }
+  .hear.on { background: rgba(var(--hr),.15); }
+  .save { background: var(--pink); color: #0B0B0F; box-shadow: 0 0 0 rgba(240,80,140,0); transition: box-shadow .3s, transform .3s; }
+  .save.glow { box-shadow: 0 0 22px 6px rgba(240,80,140,.85), 0 0 60px 14px rgba(240,80,140,.4); transform: scale(1.04); }
+  .more { font-size: 12px; letter-spacing: .3em; opacity: .5; text-align: center; margin-top: 10px; animation: bob 2s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(4px) } }
+
+  section { max-width: 460px; margin: 0 auto; padding: 26px 16px; }
+  h2 { font-size: 13px; letter-spacing: .45em; color: var(--pink); text-transform: uppercase; margin-bottom: 12px; }
+  .tagline { font-size: 22px; font-weight: 600; text-align: center; color: #fff; }
+  .loc { text-align: center; color: var(--silver); margin-top: 4px; letter-spacing: .1em; }
+  .row { display: flex; align-items: center; gap: 12px; padding: 14px; border: 1px solid rgba(var(--hr),.3); border-radius: 12px; margin-bottom: 10px; background: rgba(var(--hr),.04); }
+  .row small { display: block; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--h); opacity: .8; }
+  .row b { font-weight: 600; font-size: 17px; overflow-wrap: anywhere; }
+  .ico { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 10px; background: rgba(var(--hr),.12); color: var(--h); font-size: 18px; }
+  .things { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .thing { padding: 12px; border-radius: 12px; border: 1px solid rgba(var(--hr),.22); background: linear-gradient(160deg, rgba(var(--hr),.08), transparent); }
+  .thing .e { font-size: 24px; }
+  .thing b { display: block; font-size: 16px; margin-top: 4px; color: #fff; }
+  .thing span { font-size: 14px; color: var(--silver); line-height: 1.2; }
+  footer { text-align: center; padding: 24px 0 40px; font-size: 12px; letter-spacing: .3em; opacity: .35; }
+</style>
+</head>
+<body>
+  <div class="hero">
+    <div class="id">
+      <div class="co" data-f="company"></div>
+      <div class="name" data-f="firstName"></div>
+      <div class="role" data-f="title" data-hide-empty></div>
+    </div>
+    <div class="stage">
+      <div class="beam"></div>
+      <canvas id="holo"></canvas>
+      <div class="disc"></div>
+      <div class="scan"></div>
+      <div class="hint">PREVIEW · REAL VIDEO SOON</div>
+    </div>
+    <div class="btns">
+      <button class="btn hear" id="hear">▶ Tap to hear me</button>
+      <button class="btn save" id="save">＋ Save contact</button>
+    </div>
+    <div class="more">▾ MORE ▾</div>
+  </div>
+
+  <section>
+    <p class="tagline" data-f="tagline"></p>
+    <p class="loc" data-f="location" data-hide-empty></p>
+  </section>
+  <section><h2>Contact</h2><div id="contact"></div></section>
+  <section><h2>Things I do</h2><div class="things" id="things"></div></section>
+  <footer>© <span data-f="company"></span></footer>
+
+<script>
+(() => {
+  const { C, $, esc, fillFields, saveContact, renderList, createSource, glow, rgb } = Card;
+  const col = C.hologramD?.colour || "#2FB4D6", [R, G, B] = rgb(col);
+  document.documentElement.style.setProperty("--h", col);
+  document.documentElement.style.setProperty("--hr", `${R},${G},${B}`);
+  fillFields();
+
+  renderList("#contact", [
+    ...(C.emails || []).map(e => ({ href: `mailto:${e.address}`, ico: "✉", k: e.label, v: e.address })),
+    ...(C.phone ? [{ href: `tel:${C.phone.replace(/\s/g, "")}`, ico: "☎", k: "Phone", v: C.phone }] : []),
+    ...(C.links || []).map(l => ({ href: l.url, ico: l.icon || "↗", k: "Link", v: l.label, ext: 1 }))
+  ], r => `<a class="row" href="${esc(r.href)}" ${r.ext ? 'target="_blank" rel="noopener"' : ""}><span class="ico">${esc(r.ico)}</span><span><small>${esc(r.k)}</small><b>${esc(r.v)}</b></span></a>`);
+  renderList("#things", C.thingsIDo, t => `<div class="thing"><div class="e">${esc(t.icon)}</div><b>${esc(t.title)}</b><span>${esc(t.text)}</span></div>`);
+
+  const src = createSource();
+  const saveBtn = $("#save"), hear = $("#hear");
+  saveBtn.onclick = saveContact;
+  hear.onclick = () => {
+    const ok = src.playGreeting({
+      onPoint: s => glow(saveBtn, s),
+      onEnd: () => { hear.classList.remove("on"); hear.textContent = "▶ Tap to hear me"; }
+    });
+    if (ok) { hear.classList.add("on"); hear.textContent = "◉ Playing…"; }
+    else { hear.textContent = "Greeting coming soon"; setTimeout(() => hear.textContent = "▶ Tap to hear me", 2000); }
+  };
+
+  /* ---- Hologram renderer: video -> glowing dots ---- */
+  const cv = $("#holo"), ctx = cv.getContext("2d");
+  const SW = 96, SH = 170;                           // sample grid
+  const off = document.createElement("canvas"); off.width = SW; off.height = SH;
+  const oc = off.getContext("2d", { willReadFrequently: true });
+  const thr = C.hologram?.keyThreshold ?? 55;
+  const dust = Array.from({ length: 40 }, () => ({ x: Math.random(), y: Math.random(), s: Math.random() * 1.6 + .4, v: Math.random() * .0015 + .0005 }));
+  let W, H, glitchRow = -1;
+  function size() { const d = Math.min(devicePixelRatio || 1, 2); W = cv.width = cv.clientWidth * d; H = cv.height = cv.clientHeight * d; }
+  addEventListener("resize", size); size();
+
+  function frame(ms) {
+    const t = ms / 1000;
+    oc.fillStyle = "#000"; oc.fillRect(0, 0, SW, SH);
+    const r = src.draw(oc, SW, SH, t);
+    if (src.mode !== "placeholder") document.body.classList.add("has-video");
+    const px = oc.getImageData(0, 0, SW, SH).data;
+    // background colour = average of the two top corners of the drawn picture
+    const bx0 = Math.max(0, Math.floor(r.x) + 1), bx1 = Math.min(SW - 3, Math.floor(r.x + r.w) - 4), by = Math.max(0, Math.floor(r.y) + 1);
+    let br = 0, bg = 0, bb = 0, n = 0;
+    for (const bx of [bx0, bx1]) for (let y = by; y < by + 3; y++) for (let x = bx; x < bx + 3; x++) { const i = (y * SW + x) * 4; br += px[i]; bg += px[i + 1]; bb += px[i + 2]; n++; }
+    br /= n; bg /= n; bb /= n;
+
+    ctx.clearRect(0, 0, W, H);
+    const cell = Math.min(W / SW, H / SH), ox = (W - cell * SW) / 2, oy = H - cell * SH;
+    const flick = .82 + Math.random() * .18;
+    if (Math.random() < .02) glitchRow = Math.floor(Math.random() * SH); else if (Math.random() < .3) glitchRow = -1;
+    ctx.globalCompositeOperation = "lighter";
+    for (let y = 0; y < SH; y++) {
+      const shift = (glitchRow >= 0 && Math.abs(y - glitchRow) < 4) ? (Math.random() - .5) * cell * 6 : 0;
+      const fadeFeet = y > SH * .92 ? (SH - y) / (SH * .08) : 1;
+      for (let x = 0; x < SW; x++) {
+        const i = (y * SW + x) * 4, pr = px[i], pg = px[i + 1], pb = px[i + 2];
+        const d = Math.abs(pr - br) + Math.abs(pg - bg) + Math.abs(pb - bb);
+        if (d < thr) continue;
+        const lum = (pr * .3 + pg * .59 + pb * .11) / 255;
+        const a = (.35 + lum * .65) * flick * fadeFeet * Math.min(1, (d - thr) / 40 + .3);
+        ctx.fillStyle = `rgba(${R},${G},${B},${a.toFixed(3)})`;
+        const s = cell * (.45 + lum * .35);
+        ctx.fillRect(ox + x * cell + shift + (cell - s) / 2, oy + y * cell + (cell - s) / 2, s, s);
+      }
+    }
+    // rising dust
+    for (const p of dust) {
+      p.y -= p.v; if (p.y < 0) { p.y = 1; p.x = .25 + Math.random() * .5; }
+      ctx.fillStyle = `rgba(${R},${G},${B},${(.15 + Math.random() * .25).toFixed(2)})`;
+      ctx.fillRect(p.x * W, p.y * H, p.s * 2, p.s * 2);
+    }
+    ctx.globalCompositeOperation = "source-over";
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

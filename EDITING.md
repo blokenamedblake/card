@@ -13,11 +13,12 @@
 ## Common edits
 | To do this | Change this in config.js |
 |---|---|
-| Switch design | `design: "a"` → `"b"` or `"c"` |
+| Switch design | `design: "d"` → `"a"`, `"b"` or `"c"` |
 | Real Google Play link | the `url:` under `links` |
 | Add your phone | `phone: "+61 4xx xxx xxx"` |
 | Change a "thing I do" | edit a line in `thingsIDo` |
 | Hologram colour (A) | `hologram: { colour: "#5ec8ff" }` |
+| Hologram colour (D) | `hologramD: { colour: "#F0508C" }` |
 | Wall shows as dots (A) | raise `keyThreshold` (e.g. 70) |
 | Save button glows at wrong time | change `pointAt` (seconds into greeting) |
 
