@@ -1,13 +1,14 @@
 <!doctype html>
 <html lang="en-AU">
 <head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Card admin</title>
-<script src="config.js?v=2612141900"></script>
+<script src="config.js?v=2612142000"></script>
 <script>document.write('<script src="content.js?t=' + Date.now() + '"><\/script>')</script>
-<script src="load.js?v=2612141900"></script>
+<script src="load.js?v=2612142000"></script>
 <style>
   :root { --bg:#0B0B0F; --blue:#2FB4D6; --pink:#F0508C; --silver:#C0C4CC; }
   * { box-sizing: border-box; }
@@ -119,7 +120,11 @@
     wrap.append(input); return wrap;
   }
 
-  function group(obj, key) {
+  // Shape for a new list item, even when every item was deleted: first item, else the default's first item, else a known shape
+  const SHAPES = { links: { label: "", url: "", icon: "" }, emails: { label: "", address: "" }, thingsIDo: { icon: "", title: "", text: "", level: 50 },
+    projects: { name: "", icon: "", flyby: "", url: "", text: "" }, voices: { file: "", start: 0, end: 0, says: "" } };
+  const defAt = path => path.reduce((o, k) => (o == null ? o : o[k]), DEFAULTS);
+  function group(obj, key, path = [key]) {
     const v = obj[key], fs = el("fieldset", {}, el("legend", { textContent: HELP[key] || key }));
     if (Array.isArray(v)) {
       const list = el("div");
@@ -134,12 +139,14 @@
           box.append(el("div", { className: "tools" }, up, dn, del)); list.append(box);
         });
       };
-      const tpl = v[0] ? blankLike(v[0]) : {};
+      const d0 = (defAt(path) || [])[0];
+      const tpl = v[0] ? blankLike(v[0]) : d0 && typeof d0 === "object" ? blankLike(d0) : SHAPES[key] || { label: "", text: "" };
+      if (typeof tpl.level === "number" && !tpl.level) tpl.level = 50;
       const add = el("button", { className: "small", textContent: "＋ Add", onclick: () => { v.push(structuredClone(tpl)); save(); draw(); } });
       draw(); fs.append(list, add);
     } else {
-      Object.keys(v).forEach(k => fs.append(v[k] && typeof v[k] === "object" && !Array.isArray(v[k]) ? group(v, k) :
-        Array.isArray(v[k]) && v[k].some(x => x && typeof x === "object" && !Array.isArray(x)) ? group(v, k) : field(v, k)));
+      Object.keys(v).forEach(k => fs.append(v[k] && typeof v[k] === "object" && !Array.isArray(v[k]) ? group(v, k, [...path, k]) :
+        Array.isArray(v[k]) && (v[k].some(x => x && typeof x === "object" && !Array.isArray(x)) || (!v[k].length && SHAPES[k])) ? group(v, k, [...path, k]) : field(v, k)));
     }
     return fs;
   }
@@ -161,7 +168,7 @@
    Only YOUR changes live here. They override the defaults in config.js.
    Code updates NEVER overwrite this file.
    ===================================================================== */
-window.CARD_CONTENT = ${JSON.stringify(diff(DEFAULTS, data), null, 2)};
+window.CARD_CONTENT = ${JSON.stringify(diff(DEFAULTS, { ...data, phone: (window.cardPhone ? cardPhone.enc(data.phone) : data.phone) }), null, 2)};
 `;
   }
   const token = () => localStorage.getItem("ghToken") || "";
