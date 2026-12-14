@@ -18,7 +18,8 @@ window.CARD = {
   title:     "I Do Computers",
   tagline:   "I do computers… and stuff. Apps, automation and other useful mischief.",
   location:  "Canberra, ACT",
-  phone:     "",   // scrambled so bots can't read it. Change it on the admin page (it scrambles for you). "" = no phone
+  phone:     "",                       // WARNING: anything here is PUBLIC. Use phoneLocked instead.
+  phoneLocked: "G9vmnme-S0lm0cwDzwhJcByrPolhY7zX3_OYhWY5OtOP6ypejmk8GU3wMQ",                     // scrambled number; only the NFC card link (#k=…) unlocks it. Make it with 🔒 Lock phone in admin.
   showPhoneOnPage: false,              // true = also show the number on the page
   publicView: false,                   // true = always hide the phone and Save contact (the ?public=1 link does this anyway)
 

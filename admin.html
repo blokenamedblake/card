@@ -6,9 +6,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Card admin</title>
-<script src="config.js?v=2612151010"></script>
+<script src="config.js?v=2612151100"></script>
 <script>document.write('<script src="content.js?t=' + Date.now() + '"><\/script>')</script>
-<script src="load.js?v=2612151010"></script>
+<script src="load.js?v=2612151100"></script>
 <style>
   :root { --bg:#0B0B0F; --blue:#2FB4D6; --pink:#F0508C; --silver:#C0C4CC; }
   * { box-sizing: border-box; }
@@ -42,6 +42,7 @@
   <button id="preview" class="blue">👁 Preview</button>
   <button id="publish" class="main">⬆ Publish</button>
   <button id="download">⬇ Download</button>
+  <button id="lockPhone">🔒 Lock phone</button>
   <button id="connect">⚙ GitHub</button>
 </header>
 <main>
@@ -69,7 +70,7 @@
   const HELP = {
     design: "Which design the card opens", firstName: "First name", lastName: "Last name (saved in the contact only)",
     title: "Job title", tagline: "One-line about you", location: "Town / region (no street address)",
-    phone: "Phone (saved in the contact file)", showPhoneOnPage: "Also show phone on the page",
+    phone: "⚠ PUBLIC phone – leave empty, use 🔒 Lock phone", phoneLocked: "Locked phone (scrambled – make it with 🔒 Lock phone)", showPhoneOnPage: "Also show phone on the page",
     headings: "Section headings (blank = design's own)", emails: "Email addresses", links: "Link buttons (e.g. Google Play)",
     thingsIDo: "Things I do", projects: "Your projects (fly-bys + secret level)", eggs: "Easter eggs", music: "Background music",
     effects: "Video effects", media: "Video files and timing", hologram: "Hologram (design A)", hologramD: "Hologram (design D)",
@@ -236,6 +237,35 @@ window.CARD_CONTENT = ${JSON.stringify(diff(DEFAULTS, { ...data, phone: (window.
       const r = await fetch("https://api.github.com/repos/blokenamedblake/card", { headers: { Authorization: `Bearer ${v}` } });
       const j = r.ok ? await r.json() : null;
       toast(j && j.permissions && j.permissions.push ? "✓ Token works and can publish" : `✗ Token can't publish (${r.status})`, 5000);
+    };
+  };
+  // Lock phone: only people who tap the NFC card get the number
+  document.getElementById("lockPhone").onclick = () => {
+    const m = el("div", { className: "steps" });
+    Object.assign(m.style, { position: "fixed", inset: "60px 10px auto", zIndex: 20, maxWidth: "640px", margin: "0 auto", maxHeight: "80vh", overflow: "auto" });
+    m.innerHTML = `<b>🔒 Lock your phone number</b>
+      <ol>
+        <li>Type your number.</li>
+        <li>Optional: paste the key from your current NFC link (the part after <code>#k=</code>). Then the card does not need rewriting.</li>
+        <li>Tap <b>Lock</b>. Then tap <b>Publish</b>.</li>
+        <li>If a NEW link shows, write it to your NFC card.</li>
+      </ol>
+      <input type="tel" id="lpNum" placeholder="+61 4xx xxx xxx" autocomplete="off" style="margin:6px 0">
+      <input type="text" id="lpKey" placeholder="Key (optional)" autocomplete="off" style="margin:6px 0">
+      <p class="help" id="lpOut"></p>
+      <p class="help">WARNING: The NFC link is the key. Do not post it online. Anyone with it can see your number.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="main small" id="lpGo">Lock</button><button class="small" id="lpClose">Close</button></div>`;
+    document.body.append(m);
+    m.querySelector("#lpClose").onclick = () => m.remove();
+    m.querySelector("#lpGo").onclick = async () => {
+      const num = m.querySelector("#lpNum").value.trim(), key = m.querySelector("#lpKey").value.trim().replace(/^.*#k=/, "");
+      if (!num) return toast("Type the number first");
+      const r = await window.b7Phone.lock(num, key);
+      data.phone = ""; data.phoneLocked = r.locked; save(); render();
+      const link = location.href.replace(/admin\.html.*$/, "") + "#k=" + r.key;
+      m.querySelector("#lpOut").innerHTML = (key ? "✓ Locked with your current key. No card rewrite needed." : "✓ Locked. <b>New NFC link</b> (write this to your card):") +
+        `<br><code style="word-break:break-all">${link}</code>`;
+      toast("Locked ✓ Now tap Publish.", 6000);
     };
   };
   addEventListener("beforeunload", e => { if (editing) { e.preventDefault(); e.returnValue = ""; } });
