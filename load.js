@@ -15,4 +15,13 @@
   const enc = v => v && v[0] !== "~" ? "~" + btoa(unescape(encodeURIComponent([...v].reverse().join("")))) : v;
   window.cardPhone = { dec, enc };
   window.CARD.phone = dec(window.CARD.phone);
+
+  /* Public view (?public=1): used by the homepage contact link.
+     Hides the phone number and the Save contact button. */
+  if (/[?&]public=1/.test(location.search) || window.CARD.publicView) {
+    window.CARD.publicView = true;
+    window.CARD.phone = "";
+    window.CARD.showPhoneOnPage = false;
+    document.write('<style>#save,.savehint{display:none!important}</style>');
+  }
 })();

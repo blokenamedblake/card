@@ -11,40 +11,43 @@ NOTE: The one source of truth is `brand/b7-tokens.css`. This document explains i
 
 ## 1. The idea
 
-b.seven is a slow flight at sunrise.
+b.seven is an 80s arcade cabinet at night.
 
-- Cel-shaded like late-80s and 90s anime: flat shading, ink outlines, big gradient skies.
-- Coloured with the card's Miami blue and hot pink, warmed by a dawn sky.
-- A little worn, like a favourite tape: soft grain and vignette. Charming, never broken.
-- Calm. Slow motion, long loops, lots of sky. Music is nearby, but off until you ask.
-- The look comes from **SkyDrift**, Blake's own game: paper plane, floating islands, cel sea, breezes with petals.
+- Black CRT, Miami blue glow, hot pink accents, pixel type, scanlines.
+- The business card (design E, `C:\Claude\Projects\BusinessCard\BRAND.md`) is the source of truth.
+- Calm, never loud: a sunset over a neon grid, not a boss fight.
+- A little worn: scanlines, vignette, a faint flicker. Charming, never broken.
+- Music is nearby, but off until you INSERT COIN.
 
-**Feel words:** calm, warm, retro, human, a little worn, playful, never loud.
+**Feel words:** arcade at night, calm neon, retro, playful, a little worn, never loud.
 
-## 2. The drift (homepage scene)
+## 2. The cabinet (homepage scene)
 
-No people. No story. Just the flight.
+No people. No story. A pixel sunset inside a CRT.
 
 | Part | Look | Token |
 |---|---|---|
-| Paper plane | Cream paper, ink edges, two soft ribbons | `--b7-scene-crest` (ribbons) |
-| Floating islands | SkyDrift models, cel-shaded, ink outlines | lit by `--b7-scene-light` |
-| Sea | Flat cel water, rolling wave lines, glints | `--b7-scene-sea`, `--b7-scene-crest` |
-| Sky and haze | Gradient, top to horizon | `--b7-scene-top`, `--b7-scene-hor` |
-| Breezes | Dashed wind lines carrying petals | `--b7-scene-petal` |
-| Sky life | Toon clouds, lanterns, balloons, cranes, a whale, a glowing star | `--b7-scene-cloud` |
+| Sky | Dithered gradient, chunky pixels, stars at night | `--b7-sky-1` to `--b7-sky-5` |
+| Striped sun | Gold to pink, dark stripes sliding down. A silver moon at night | `--b7-sun-top`, `--b7-sun-bottom` |
+| Mountains | Two pixel ridges, neon top edge | `--b7-ridge`, `--b7-ridge-edge` |
+| Grid | Neon perspective grid rolling toward you | `--b7-grid` |
+| Glass | Bezel, rounded screen, scanlines, vignette | `--b7-bezel`, `--b7-crt`, `--b7-scanlines` |
+| Game words | 1UP, HI-SCORE 999999, STAGE, INSERT COIN, SELECT GAME, GAME OVER? NEVER. | `--b7-hud`, `--b7-ui`, `--b7-name` |
 
 Interaction:
-1. The plane follows the mouse (or phone tilt). Left alone, it drifts by itself.
-2. Tap or click: the time of day moves on (dawn, day, dusk, night) with a petal burst.
-3. The ♪ button starts a soft generated pad. Never autoplay.
+1. Opens at night. The sun rises to dawn.
+2. Tap the sky (or the STAGE label, or press T): dawn, day, dusk, night.
+3. The mouse moves the vanishing point a little.
+4. INSERT COIN: coin blip, then a slow synth pad. Tap again to pause.
+5. HI-SCORE hides the contact link ("ENTER INITIALS").
+6. SELECT GAME opens the projects menu. Each project has a product page.
 
-NOTE: Models and three.js come from `C:\Claude\Projects\Skydrift`. Copies live in the homepage repo (`lib/`, `models/`).
+NOTE: Words, projects and the theme live in `site.json` on the homepage repo. Edit them at `/admin.html`. No code, no AI.
 
 ## 3. Logo
 
 - **Mark:** `brand/b7-mark.svg`. A sun rising with **seven rays**. Use for app icons, favicon, avatars.
-- **Wordmark:** "b.seven" in Quicksand 700, lower case, wide spaced (0.2em). The dot is a small glowing sun.
+- **Wordmark:** "B.SEVEN" in Press Start 2P, white, blue glow, pink 3 px offset shadow (`--b7-name`). Class `.b7-wordmark`.
 - Minimum mark size: 24 px. Keep clear space of one ray length on every side.
 
 CAUTION: Do not stretch, outline or recolour the mark outside the palette.
@@ -104,16 +107,27 @@ Put one attribute on `<html>`. Dawn is the default.
 
 Each mode sets the `--b7-scene-*` tokens (sky, sea, light, clouds, petals) and `--b7-sun-height`.
 
-Extra theme: `data-b7-theme="paper"` = light version for print, forms and documents. Works on `<html>` or on one box.
+## 5.1 Themes (one switch changes the whole look)
+
+Set `data-b7-theme` on `<html>`. The homepage admin has a dropdown for it.
+
+| Theme | Look |
+|---|---|
+| `arcade` (default) | Night CRT, neon, pixel type. The card look. |
+| `sunrise` | Soft 90s anime pastels, rounded type, gentle scanlines. |
+| `paper` | Light, for print, forms and long documents. |
+
+NOTE: Apps keep their own look for now. A relaunch of each app is up to that project.
 
 ## 6. Type
 
 | Role | Font | Token | Use |
 |---|---|---|---|
-| Display | Quicksand 500/700, wide spaced | `--b7-font-display` | Wordmark, big moments. Max 3 words. |
-| Body | Nunito 400/600/800 | `--b7-font-body` | Everything you read. Headings 800. |
-| Pixel | Press Start 2P | `--b7-font-pixel` | Tiny labels, game bits. Upper case. |
-| Screen | VT323 | `--b7-font-mono` | Stats, code, "screen" text, in mint. |
+| Display | Press Start 2P | `--b7-font-display` | Names, headings, buttons. UPPER CASE (except the name on the card). |
+| Body | VT323 | `--b7-font-body` | Everything on the screen. Miami blue with a soft glow. |
+| Pixel | Press Start 2P | `--b7-font-pixel` | Tiny labels: 1UP, HI-SCORE. |
+| Screen | VT323 | `--b7-font-mono` | Stats, code. |
+| Reading | Nunito | `--b7-font-read` | Long documents and forms only (Paper theme). |
 
 Sizes: `--b7-text-xs` to `--b7-text-xl`, plus `--b7-text-hero` for the wordmark. Line height 1.6.
 
@@ -149,7 +163,7 @@ WARNING: No autoplay sound. Sound starts only after a tap.
 
 1. Add the fonts and the two brand files to `<head>`:
    ```html
-   <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500;700&family=Nunito:wght@400;600;800&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Quicksand:wght@500;700&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
    <link rel="stylesheet" href="https://blokenamedblake.github.io/card/brand/b7-tokens.css">
    <link rel="stylesheet" href="https://blokenamedblake.github.io/card/brand/b7-base.css">
    ```
@@ -170,7 +184,7 @@ NOTE: Link to the **hosted** file. Then one edit to `b7-tokens.css` updates ever
 
 ### 9.3 Video and image tools
 
-Copy hex from section 4.1. For thumbnails, screenshot the homepage at dawn and add the wordmark.
+Copy hex from section 4.1. For thumbnails, screenshot the homepage at dusk.
 
 ## 10. Change the brand later
 
@@ -187,13 +201,13 @@ CAUTION: Change paint pots, not jobs, unless you want one job to use a different
 - Use job names, not hex.
 - Leave space. Let the sky breathe.
 - Keep one hero accent per screen.
-- Hint at music, nature and chilling.
+- Use game words: 1UP, INSERT COIN, SAVE GAME, GAME OVER? NEVER.
 
 **Don't**
 - Hard-code colours.
 - Use fast flashes, shakes or autoplay sound.
 - Make the wear look broken (heavy glitch, torn edges, unreadable text).
-- Put personal details (address, ID numbers) on any public page.
+- Put personal details (phone, address, ID numbers) or keys and tokens in any file. Every repo is public.
 
 ## 12. Voice (for the little text there is)
 
@@ -210,4 +224,4 @@ CAUTION: Change paint pots, not jobs, unless you want one job to use a different
 | `brand/b7-mark.svg` | The mark (seven-ray sun). |
 | `brand/b7_tokens.py` | Exports tokens to JSON, Android XML, Python dict. |
 | `brand/index.html` | Live, clickable style guide. |
-| `blokenamedblake.github.io` repo | The homepage: SkyDrift-style flight, 4 times of day. `home/` here redirects to it. |
+| `blokenamedblake.github.io` repo | The homepage (arcade sunset CRT), `site.json` (Blake's words and theme), `admin.html`, `project.html` (product page template). `home/` here redirects to it. |
