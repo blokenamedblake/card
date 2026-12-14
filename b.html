@@ -123,8 +123,8 @@
     oc.fillStyle = "#000"; oc.fillRect(0, 0, 360, 640);
     const r = src.draw(oc, 360, 640, ms / 1000);
     if (src.mode !== "placeholder") document.body.classList.add("has-video");
-    const side = r.w * .8;                              // crop: head and shoulders
-    pc.drawImage(off, r.x + (r.w - side) / 2, r.y + r.h * .02, side, side, 0, 0, 360, 360);
+    const side = Math.min(r.w, r.h) * (src.mode === "placeholder" ? .8 : 1);   // torso-up video: use full width
+    pc.drawImage(off, r.x + (r.w - side) / 2, r.y + (src.mode === "placeholder" ? r.h * .02 : 0), side, side, 0, 0, 360, 360);
     if (src.mode === "placeholder") {                   // tint the placeholder with foil colours
       pc.globalCompositeOperation = "multiply";
       const g = pc.createLinearGradient(0, 0, 360, 360);
