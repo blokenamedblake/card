@@ -138,6 +138,12 @@
   const CW = crt.width, CH = crt.height;
   let tint = TINT[0];
   if (TINT.length > 1) { tint = cc.createLinearGradient(0, 0, 0, CH); TINT.forEach((c, i) => tint.addColorStop(i / (TINT.length - 1), c)); }
+  const GRAIN = !C.effects || C.effects.grain !== false;
+  const noise = document.createElement("canvas"); noise.width = CW * 2; noise.height = CH * 2;
+  { const nc = noise.getContext("2d"), im = nc.createImageData(noise.width, noise.height);
+    for (let i = 0; i < im.data.length; i += 4) { const v = Math.random() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
+    nc.putImageData(im, 0, 0); }
+  let micro = 0;
   const t0 = performance.now();
   function frame(ms) {
     cc.globalCompositeOperation = "source-over";
@@ -146,7 +152,18 @@
     cc.globalCompositeOperation = "color";            // keep the picture's light and dark, swap in the tint
     cc.fillStyle = tint; cc.fillRect(0, 0, CW, CH);
     cc.globalCompositeOperation = "source-over";
-    Card.glitch(cc, CW, CH, src.glitch());
+    if (GRAIN) {
+      cc.globalCompositeOperation = "screen"; cc.globalAlpha = .22;        // colour fringe
+      cc.drawImage(crt, 2, 0); cc.drawImage(crt, -2, 1);
+      cc.globalCompositeOperation = "source-over"; cc.globalAlpha = 1;
+      const by = (ms / 12) % (CH + 80) - 40;                                // VHS tracking band rolling down
+      cc.drawImage(crt, 0, by, CW, 16, (Math.random() - .5) * 8, by, CW, 16);
+      cc.globalCompositeOperation = "overlay"; cc.globalAlpha = .45;        // film grain
+      cc.drawImage(noise, -Math.random() * CW, -Math.random() * CH);
+      cc.globalCompositeOperation = "source-over"; cc.globalAlpha = 1;
+      if (Math.random() < .005) micro = ms + 90 + Math.random() * 120;     // tiny random glitch now and then
+    }
+    Card.glitch(cc, CW, CH, Math.max(src.glitch(), ms < micro ? .35 : 0));
     const s = Math.floor((ms - t0) / 1000);
     $("#tc").textContent = `${String(Math.floor(s / 60) % 100).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
     st.textContent = src.mode === "greeting" ? "AUDIO ON" : src.mode === "standing" ? "STANDBY" : "NO SIGNAL";
