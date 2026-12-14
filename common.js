@@ -16,12 +16,12 @@
       if (v) el.textContent = v; else if (el.hasAttribute("data-hide-empty")) el.remove();
     });
     document.title = `${fullName()} · ${C.company}`;
-    // Website link (e.g. in PLAYER 1): a normal link that opens your website
-    const url = C.cardUrl || new URL("./", location.href).href;
+    // Website link (e.g. in PLAYER 1): plain link to your main site
+    const url = C.siteUrl || "https://blokenamedblake.github.io/";
     $$("[data-share]").forEach(el => {
-      if (C.showCardLink === false) return el.remove();
+      if (C.showCardLink === false || !url) return el.remove();
+      el.href = url; el.target = "_blank"; el.rel = "noopener";
       el.textContent = url.replace(/^https?:\/\//, "").replace(/\/$/, "");
-      el.href = url;
     });
     const H = C.headings || {};
     $$("[data-h]").forEach(el => { const v = H[el.dataset.h]; if (v) el.textContent = (el.dataset.pre || "") + (el.dataset.pre ? v.toUpperCase() : v); });
