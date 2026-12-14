@@ -18,6 +18,7 @@ window.CARD = {
   location:  "Canberra, ACT",
   phone:     "",        // goes in the saved contact – leave "" to remove
   showPhoneOnPage: false,              // true = also show the number on the page
+  publicView: false,                   // true = always hide the phone and Save contact (the ?public=1 link does this anyway)
 
   // ---- Section headings ("" = use the design's own heading) ----
   headings: {
