@@ -148,7 +148,7 @@
   function frame(ms) {
     cc.globalCompositeOperation = "source-over";
     cc.fillStyle = "#000"; cc.fillRect(0, 0, CW, CH);
-    src.draw(cc, CW, CH, ms / 1000);
+    src.draw(cc, CW, CH, ms / 1000, "cover");
     cc.globalCompositeOperation = "color";            // keep the picture's light and dark, swap in the tint
     cc.fillStyle = tint; cc.fillRect(0, 0, CW, CH);
     cc.globalCompositeOperation = "source-over";
