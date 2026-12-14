@@ -127,13 +127,13 @@
     }
     S.current = () => S.mode === "greeting" ? greeting : S.mode === "standing" ? standing : null;
     // Draw the current frame into ctx (w x h), letterboxed to keep aspect
-    S.draw = (ctx, w, h, t) => {
+    S.draw = (ctx, w, h, t, fit) => {          // fit: "cover" fills the box (may trim the sides)
       let el = S.current(), sw, sh;
       let real = false;
       if (el && el.readyState >= 2) { sw = el.videoWidth; sh = el.videoHeight; real = true; }
       else { ph.draw(t); el = ph.canvas; sw = el.width; sh = el.height; }
       const cut = real ? (m.cropBottom || 0) : 0, srcH = sh * (1 - cut);   // trim the bottom of the video
-      const s = Math.min(w / sw, h / srcH), dw = sw * s, dh = srcH * s, x = (w - dw) / 2, y = h - dh;
+      const s = (fit === "cover" && real ? Math.max : Math.min)(w / sw, h / srcH), dw = sw * s, dh = srcH * s, x = (w - dw) / 2, y = h - dh;
       const f = real && demonNow(performance.now());
       if (f) {
         const ih = dh * f.s, iw = ih * demon.naturalWidth / demon.naturalHeight;
