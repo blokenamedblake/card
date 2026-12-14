@@ -109,6 +109,7 @@
   renderList("#things", C.thingsIDo, t => `<div class="glass"><span class="chip">${esc(t.icon)}</span><span><b>${esc(t.title)}</b><span>${esc(t.text)}</span></span></div>`);
 
   const src = createSource();
+  Card.attachTouch($("#pv"), src);
   const saveBtn = $("#save"), hear = $("#hear");
   saveBtn.onclick = saveContact;
   hear.onclick = () => {
