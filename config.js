@@ -1,5 +1,5 @@
 /* =====================================================================
-   BSEVEN CARD – THE ONLY FILE YOU NEED TO EDIT
+   B.SEVEN CARD – THE ONLY FILE YOU NEED TO EDIT
    ---------------------------------------------------------------------
    NOTE: Keep the quotes "" and the commas , exactly where they are.
    NOTE: To hide a line, delete it or leave its text empty "".
@@ -12,7 +12,7 @@ window.CARD = {
   // ---- Who you are ----
   firstName: "Blake",
   lastName:  "",                       // optional, used in the saved contact
-  company:   "Bseven",
+  company:   "b.seven",
   title:     "I Do Computers",
   tagline:   "I do computers… and stuff. Apps, automation and other useful mischief.",
   location:  "Canberra, ACT",
@@ -87,7 +87,7 @@ window.CARD = {
     voices: [
       { file: "media/idocomputers.m4a", start: 0,    end: 0,   says: "I do computers and stuff" },
       { file: "media/voice.m4a",        start: 0.42, end: 0.98, says: "G'day" },
-      { file: "media/voice.m4a",        start: 1.42, end: 2.6, says: "I'm Blake from Bseven" },
+      { file: "media/voice.m4a",        start: 1.42, end: 2.6, says: "I'm Blake from b.seven" },
       { file: "media/voice.m4a",        start: 4.95, end: 7.5, says: "I ponder the universe…" },
       { file: "media/idocomputers.m4a", start: 0,    end: 0,   says: "I do computers and stuff" }
     ]
