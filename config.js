@@ -13,12 +13,15 @@ window.CARD = {
   firstName: "Blake",
   lastName:  "",                       // optional, used in the saved contact
   company:   "b.seven",
+  showCardLink: true,                 // show your website link in the PLAYER 1 box
+  siteUrl:   "https://blokenamedblake.github.io/",   // where that link goes
   title:     "I Do Computers",
   tagline:   "I do computers… and stuff. Apps, automation and other useful mischief.",
   location:  "Canberra, ACT",
   phone:     "",                       // WARNING: anything here is PUBLIC. Use phoneLocked instead.
   phoneLocked: "G9vmnme-S0lm0cwDzwhJcByrPolhY7zX3_OYhWY5OtOP6ypejmk8GU3wMQ",                     // scrambled number; only the NFC card link (#k=…) unlocks it. Make it with 🔒 Lock phone in admin.
   showPhoneOnPage: false,              // true = also show the number on the page
+  publicView: false,                   // true = always hide the phone and Save contact (the ?public=1 link does this anyway)
 
   // ---- Section headings ("" = use the design's own heading) ----
   headings: {
@@ -56,6 +59,11 @@ window.CARD = {
   // ---- Effects (true = on, false = off) ----
   effects: {
     loopGlitch: true,                 // glitch burst where the video loops
+    glitchAt: [0.33, 0.66],           // extra crackles, as fractions of the standing clip ([] = only at the loop)
+    glitchLen: 0.35,                  // length of each crackle in seconds
+    hologram: true,                   // see-through, glowing, flickering projector look (designs C and E)
+    holoAlpha: 0.78,                  // how solid you look (0.5 = ghostly, 1 = solid)
+    holoFlicker: 0.012,               // how often the projector dips (0 = never)
     grain: true,                      // retro-futuristic film grain + VHS wobble (designs C and E)
     demon: "media/demon.png",         // image that flickers behind you now and then ("" = off)
     demonEvery: [4, 12]               // seconds between flickers (random in this range)
@@ -105,6 +113,16 @@ window.CARD = {
     tickle:   "media/tickle.m4a",       // plays when someone taps you ("Ah, that tickles")
     nonono:   "media/nonono.m4a",       // plays when someone holds on you for 1 s, then you explode
     pointFor: 2.5                     // how many seconds the button glows
+  },
+
+  // ---- Visitor stats + skill voting (free Google Sheet; set-up steps in stats/SETUP.md) ----
+  stats: {
+    url: "",                          // your Apps Script web app link (ends in /exec). "" = all stats OFF
+    voting: true,                     // visitors can rate your skills with sliders
+    voteButton: "⭐ Rate my skills",   // text on the vote button
+    showAverage: false,               // show the visitors' average next to each skill
+    minVotes: 3,                      // only show an average once this many people voted
+    privacyNote: "Anonymous stats: this page counts visits and skill votes. No names, emails or IP addresses are kept."
   },
 
   // ---- Hologram colour for design D (Blake style: Miami blue; pink = "#F0508C") ----
