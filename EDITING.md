@@ -28,6 +28,6 @@ The manual way is below.
 
 ## Change the video
 1. Replace files in the `media` folder with the same names: `standing.mp4`, `greeting.mp4`, `headshot.jpg`.
-2. Easiest: drop new files in `C:\Claude\Projects\BusinessCard\media\` and ask Claude to process and publish them (removes the background and shrinks them for phones).
+2. Easiest: put new files in your private media folder and ask Claude to process and publish them (removes the background and shrinks them for phones).
 
 CAUTION: Everything on this page is public. No home address, no ID numbers.

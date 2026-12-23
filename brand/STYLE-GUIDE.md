@@ -14,7 +14,7 @@ NOTE: The one source of truth is `brand/b7-tokens.css`. This document explains i
 b.seven is an 80s arcade cabinet at night.
 
 - Black CRT, Miami blue glow, hot pink accents, pixel type, scanlines.
-- The business card (design E, `C:\Claude\Projects\BusinessCard\BRAND.md`) is the source of truth.
+- The business card (design E, `BRAND.md`, private copy) is the source of truth.
 - Calm, never loud: a sunset over a neon grid, not a boss fight.
 - A little worn: scanlines, vignette, a faint flicker. Charming, never broken.
 - Music is nearby, but off until you INSERT COIN.

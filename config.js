@@ -17,7 +17,7 @@ window.CARD = {
   siteUrl:   "https://blokenamedblake.github.io/",   // where that link goes
   title:     "I Do Computers",
   tagline:   "I do computers… and stuff. Apps, automation and other useful mischief.",
-  location:  "Canberra, ACT",
+  location:  "Australia",
   phone:     "",                       // WARNING: anything here is PUBLIC. Use phoneLocked instead.
   phoneLocked: "G9vmnme-S0lm0cwDzwhJcByrPolhY7zX3_OYhWY5OtOP6ypejmk8GU3wMQ",                     // scrambled number; only the NFC card link (#k=…) unlocks it. Make it with 🔒 Lock phone in admin.
   showPhoneOnPage: false,              // true = also show the number on the page
