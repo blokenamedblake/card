@@ -23,7 +23,7 @@
   legend { color: var(--blue); font-weight: 700; padding: 0 6px; text-transform: capitalize; }
   label.f { display: block; margin: 8px 0; }
   label.f > span { display: block; font-size: 13px; color: var(--silver); margin-bottom: 3px; }
-  input[type=text], input[type=number], textarea, select { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #333; background: #16161c; color: #fff; font: inherit; }
+  input[type=text], input[type=password], input[type=number], textarea, select { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #333; background: #16161c; color: #fff; font: inherit; }
   textarea { min-height: 64px; resize: vertical; }
   input[type=checkbox] { width: 22px; height: 22px; vertical-align: middle; accent-color: var(--pink); }
   .item { border: 1px dashed #333; border-radius: 10px; padding: 8px 10px; margin: 8px 0; position: relative; }
@@ -66,6 +66,7 @@
 
 <script>
 (() => {
+  if (top !== self) { document.body.textContent = "Open this page on its own."; return; }   // no other page may wrap this one and watch the key
   const REPO_EDIT = "https://github.com/blokenamedblake/card/edit/main/content.js";
   const HELP = {
     design: "Which design the card opens", firstName: "First name", lastName: "Last name (saved in the contact only)",
@@ -172,23 +173,25 @@
 window.CARD_CONTENT = ${JSON.stringify(diff(DEFAULTS, { ...data, phone: (window.cardPhone ? cardPhone.enc(data.phone) : data.phone) }), null, 2)};
 `;
   }
-  const token = () => localStorage.getItem("ghToken") || "";
+  /* The key lives in this variable only. Every page on this site shares one browser storage, so a saved key could be read by any game. */
+  let key = "";
+  localStorage.removeItem("ghToken");
   const b64 = t => btoa(unescape(encodeURIComponent(t)));
   function showMode() {
-    document.getElementById("pubMode").innerHTML = token()
-      ? "✓ One-tap Publish is on (GitHub connected on this device)."
-      : "Publish opens GitHub for a paste. Tap <b>⚙ GitHub</b> once to make Publish one-tap.";
+    document.getElementById("pubMode").innerHTML = key
+      ? "✓ Key loaded. Publish is one tap until you close or reload this page."
+      : "Without a key, Publish opens GitHub for a paste. Tap <b>⚙ GitHub</b> and paste your key to publish in one tap this visit.";
   }
   async function publishApi() {
-    const h = { Authorization: `Bearer ${token()}`, Accept: "application/vnd.github+json" };
+    const h = { Authorization: `Bearer ${key}`, Accept: "application/vnd.github+json" };
     const cur = await fetch(REPO_API + "?ref=main", { headers: h, cache: "no-store" });
-    if (cur.status === 401 || cur.status === 403) throw new Error("GitHub said no. Reconnect with ⚙ GitHub (the key may have expired).");
+    if (cur.status === 401 || cur.status === 403) throw new Error("GitHub said no. Paste the key again with ⚙ GitHub (it may have expired).");
     const sha = cur.ok ? (await cur.json()).sha : undefined;
     const res = await fetch(REPO_API, { method: "PUT", headers: h, body: JSON.stringify({ message: "Update card content (admin page)", content: b64(contentText()), sha, branch: "main" }) });
     if (!res.ok) throw new Error(`Publish failed (${res.status}). Nothing changed. Try again or use Download.`);
   }
   document.getElementById("publish").onclick = async () => {
-    if (token()) {
+    if (key) {
       toast("Publishing…", 20000);
       try { await publishApi(); localStorage.removeItem("cardDraft"); editing = false; toast("Published ✓ Live in about 1 minute.", 6000); }
       catch (e) { toast(e.message, 8000); }
@@ -212,28 +215,27 @@ window.CARD_CONTENT = ${JSON.stringify(diff(DEFAULTS, { ...data, phone: (window.
     document.getElementById("dropDraft").onclick = () => { if (confirm("Throw away the unpublished changes on this device?")) { localStorage.removeItem("cardDraft"); document.getElementById("draftBar").style.display = "none"; } };
   }
 
-  // Connect GitHub (one time per device)
+  // Connect GitHub (once per visit)
   document.getElementById("connect").onclick = () => {
     const m = el("div", { className: "steps" });
     Object.assign(m.style, { position: "fixed", inset: "60px 10px auto", zIndex: 20, maxWidth: "640px", margin: "0 auto", maxHeight: "80vh", overflow: "auto" });
-    m.innerHTML = `<b>Make Publish one-tap (one time, about 3 min)</b>
+    m.innerHTML = `<b>Paste your GitHub key (once per visit)</b>
       <ol>
         <li>Open <a style="color:var(--blue)" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → new fine-grained token</a>.</li>
         <li>Token name: <b>Card admin</b>. Expiration: <b>1 year</b>.</li>
         <li>Repository access: <b>Only select repositories</b> → <b>card</b>.</li>
         <li>Permissions → Repository → <b>Contents</b>: <b>Read and write</b>. Nothing else.</li>
-        <li>Tap <b>Generate token</b>. Copy it. Paste it below. Tap Save.</li>
+        <li>Tap <b>Generate token</b>. Copy it into your password manager, then paste it below. Next time, start here.</li>
       </ol>
-      <p class="help">WARNING: The token is saved only on this device. It can change only your card repo. Never send it to anyone.</p>
-      <input type="text" id="tok" placeholder="github_pat_…" autocomplete="off" style="margin:6px 0">
-      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="main small" id="tokSave">Save</button><button class="small" id="tokTest">Test</button><button class="small del" id="tokDel">Forget token</button><button class="small" id="tokClose">Close</button></div>`;
+      <p class="help">WARNING: The key is forgotten when you close or reload this page. Never send it to anyone or paste it into a chat.</p>
+      <input type="password" id="tok" aria-label="GitHub key" placeholder="github_pat_…" autocomplete="off" style="margin:6px 0">
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="main small" id="tokSave">Use this key</button><button class="small" id="tokTest">Test</button><button class="small" id="tokClose">Close</button></div>`;
     document.body.append(m);
     const close = () => { m.remove(); showMode(); };
-    m.querySelector("#tokSave").onclick = () => { const v = m.querySelector("#tok").value.trim(); if (!v) return toast("Paste the token first"); localStorage.setItem("ghToken", v); toast("Saved ✓ Publish is now one-tap."); close(); };
-    m.querySelector("#tokDel").onclick = () => { localStorage.removeItem("ghToken"); toast("Token forgotten on this device"); close(); };
+    m.querySelector("#tokSave").onclick = () => { const v = m.querySelector("#tok").value.trim(); if (!v) return toast("Paste the token first"); key = v; toast("Key loaded ✓ Publish is one tap this visit."); close(); };
     m.querySelector("#tokClose").onclick = close;
     m.querySelector("#tokTest").onclick = async () => {
-      const v = m.querySelector("#tok").value.trim() || token();
+      const v = m.querySelector("#tok").value.trim() || key;
       const r = await fetch("https://api.github.com/repos/blokenamedblake/card", { headers: { Authorization: `Bearer ${v}` } });
       const j = r.ok ? await r.json() : null;
       toast(j && j.permissions && j.permissions.push ? "✓ Token works and can publish" : `✗ Token can't publish (${r.status})`, 5000);
